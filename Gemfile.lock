@@ -563,7 +563,6 @@ DEPENDENCIES
   sprockets-rails (>= 3.0)
   terser (~> 1.2)
   timecop
-  uglifier
   validate_url
   web-console (~> 3.7.0)
   where_exists (>= 1.0.0)
