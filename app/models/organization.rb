@@ -3,7 +3,7 @@
 require 'uri'
 
 class Organization < ApplicationRecord
-  include Storext.model
+  include OrganizationSettings
 
   MAX_FOOTER_LOGO_SIZE = 2.megabytes
   FOOTER_LOGO_TYPES = %w[image/png image/x-png image/jpeg image/jpg].freeze
@@ -155,7 +155,7 @@ class Organization < ApplicationRecord
     end
 
     if url.present? && user
-      url = url % { user_uuid: user.uuid }
+      url %= { user_uuid: user.uuid }
     end
 
     url if url.present?
