@@ -61,7 +61,7 @@ class Organization < ApplicationRecord
   scope :using_course, ->(course_id) { includes(:courses).where(courses: { parent_id: course_id }) }
   scope :active, -> { where(active: true) }
 
-   # Paperclip Legacy
+  # Paperclip Legacy
   has_attached_file :footer_logo
 
   # ActiveStorage
@@ -70,8 +70,8 @@ class Organization < ApplicationRecord
   validate :footer_logo_file_validation
   validate :logo_validation
 
-  validates :name, presence: true
-  validates :subdomain, presence: true
+  validates :name, presence: true, uniqueness: true
+  validates :subdomain, presence: true, uniqueness: true
 
   HEX_COLOR_REGEX = /\A#(?:[0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})\z/.freeze
 
