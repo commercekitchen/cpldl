@@ -9,7 +9,17 @@ Bundler.require(*Rails.groups)
 module DigitalLearn
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
-    config.load_defaults 5.0
+    config.load_defaults 7.1
+
+    # Existing User#quiz_responses_object rows are YAML-tagged
+    # !ruby/hash:ActiveSupport::HashWithIndifferentAccess; Rails 7.1's safe
+    # YAML load only permits Symbol by default, so old rows would otherwise
+    # raise Psych::DisallowedClass. This is a direct ActiveRecord module
+    # attribute, not a config.active_record.* delegated setting, so it must
+    # be set once ActiveRecord itself has loaded.
+    ActiveSupport.on_load(:active_record) do
+      ActiveRecord.yaml_column_permitted_classes += [ActiveSupport::HashWithIndifferentAccess]
+    end
 
     # This is needed to allow the test DB to load the functions needed for
     # pg_search from what we've done in the development.

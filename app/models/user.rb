@@ -53,8 +53,11 @@ class User < ApplicationRecord
   # Validate phone number if applicable
   validates :phone_number, uniqueness: { allow_blank: true }, format: { with: /\A\d{10}\z/ , if: :phone_number_user?, message: 'must be exactly 10 digits' }
 
-  # Serialized hash of quiz responses
-  serialize :quiz_responses_object
+  # Serialized hash of quiz responses. Existing production rows are YAML
+  # tagged !ruby/hash:ActiveSupport::HashWithIndifferentAccess, so that class
+  # must stay permitted (see config.active_record.yaml_column_permitted_classes
+  # in config/application.rb) or old rows fail to deserialize.
+  serialize :quiz_responses_object, coder: YAML
 
   # Expose some information from profile
   delegate :first_name,

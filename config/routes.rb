@@ -59,7 +59,10 @@ Rails.application.routes.draw do
     get '/courses/:course_id/complete', to: redirect(path: '/courses/%{course_id}/completed')
   end
 
-  root 'courses#index'
+  # Named distinctly from the SPA-constrained `root` above (line 34) — the two
+  # are mutually exclusive via SpaConstraint, but Rails 7.1 rejects two routes
+  # named "root" at boot even when they can never both match the same request.
+  root 'courses#index', as: :legacy_root
 
   resource :account, only: [:show, :update]
   resource :profile, only: [:show, :update] do
