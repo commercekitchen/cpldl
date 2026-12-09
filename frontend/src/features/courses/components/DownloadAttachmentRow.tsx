@@ -8,6 +8,8 @@ type Props = {
   fileName: string;
   url: string;
   contentType?: string;
+  courseId?: string;
+  courseName?: string;
 };
 
 function fileTypeLabel(contentType?: string): string {
@@ -26,7 +28,7 @@ function isBrowserOpenable(contentType?: string): boolean {
   return contentType.includes('pdf') || contentType.startsWith('image/');
 }
 
-export function DownloadAttachmentRow({ fileName, url, contentType }: Props) {
+export function DownloadAttachmentRow({ fileName, url, contentType, courseId, courseName }: Props) {
   const openable = isBrowserOpenable(contentType);
   const action = openable ? 'Open' : 'Download';
   return (
@@ -36,7 +38,13 @@ export function DownloadAttachmentRow({ fileName, url, contentType }: Props) {
       target="_blank"
       rel="noopener noreferrer"
       {...(!openable && { download: true })}
-      onClick={() => pushGaEvent('material_downloaded', { file_name: fileName })}
+      onClick={() =>
+        pushGaEvent('material_downloaded', {
+          file_name: fileName,
+          course_id: courseId,
+          course_name: courseName,
+        })
+      }
       variant="elevation"
       sx={{
         display: 'flex',

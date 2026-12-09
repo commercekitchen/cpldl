@@ -21,7 +21,6 @@ import {
 } from '@mui/material';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useGaPageViews } from '../app/useGaPageViews';
 import type { OrganizationConfig } from '../app/organization/types';
 import { AccountCircle, AdminPanelSettings, Category, Home, Language } from '@mui/icons-material';
 import SearchIcon from '@mui/icons-material/Search';
@@ -111,7 +110,6 @@ function NavButton({ to, label, end = true, icon }: NavButtonProps) {
 }
 
 export function UserLayout() {
-  useGaPageViews();
   const { t } = useTranslation();
   const { status, user } = useAuth();
   const navigate = useNavigate();
