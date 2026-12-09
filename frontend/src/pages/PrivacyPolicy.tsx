@@ -11,7 +11,12 @@ export default function PrivacyPolicy() {
       <Typography variant="h4" component="h1" gutterBottom>
         DigitalLearn.org - Privacy Policy
       </Typography>
-      <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
+      <Typography
+        variant="body2"
+        sx={{
+          color: "text.secondary",
+          mb: 3
+        }}>
         Effective date: June 1, 2026 | Replaces all prior versions
       </Typography>
 
@@ -27,7 +32,9 @@ export default function PrivacyPolicy() {
         </Typography>
 
         <Box sx={{ mt: 2 }}>
-          <Typography variant="subtitle1" component="h3" fontWeight="bold" gutterBottom>
+          <Typography variant="subtitle1" component="h3" gutterBottom sx={{
+            fontWeight: "bold"
+          }}>
             1.1 Account Information
           </Typography>
           <Typography variant="body1">
@@ -37,7 +44,9 @@ export default function PrivacyPolicy() {
         </Box>
 
         <Box sx={{ mt: 2 }}>
-          <Typography variant="subtitle1" component="h3" fontWeight="bold" gutterBottom>
+          <Typography variant="subtitle1" component="h3" gutterBottom sx={{
+            fontWeight: "bold"
+          }}>
             1.2 Usage Data and Analytics
           </Typography>
           <Typography variant="body1">

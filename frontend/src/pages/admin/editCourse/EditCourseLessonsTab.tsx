@@ -96,7 +96,9 @@ function SortableLessonRow({ lesson, onEdit, onDelete }: SortableLessonRowProps)
       </Tooltip>
 
       <Box sx={{ flex: 1, minWidth: 0 }}>
-        <Typography variant="body2" fontWeight={500} noWrap>
+        <Typography variant="body2" noWrap sx={{
+          fontWeight: 500
+        }}>
           {lesson.title}
           {lesson.isAssessment && (
             <Typography component="span" variant="caption" color="primary" sx={{ ml: 1 }}>
@@ -105,7 +107,9 @@ function SortableLessonRow({ lesson, onEdit, onDelete }: SortableLessonRowProps)
           )}
         </Typography>
         {lesson.duration != null && (
-          <Typography variant="caption" color="text.secondary">
+          <Typography variant="caption" sx={{
+            color: "text.secondary"
+          }}>
             {Math.floor(lesson.duration / 60)} {t('admin.editCoursePage.lessons.mins')}
           </Typography>
         )}
@@ -146,19 +150,23 @@ function AddLessonForm({ onSave, onCancel, saving }: AddLessonFormProps) {
         value={title}
         onChange={(e) => setTitle(e.target.value)}
         disabled={saving}
-        inputProps={{ maxLength: 100 }}
         size="small"
         fullWidth
         autoFocus
+        slotProps={{
+          htmlInput: { maxLength: 100 },
+        }}
       />
       <TextField
         label={t('admin.editCoursePage.lessons.fieldSummary')}
         value={summary}
         onChange={(e) => setSummary(e.target.value)}
         disabled={saving}
-        inputProps={{ maxLength: 255 }}
         size="small"
         fullWidth
+        slotProps={{
+          htmlInput: { maxLength: 255 },
+        }}
       />
       <Box sx={{ display: 'flex', gap: 1 }}>
         <Button
@@ -289,7 +297,9 @@ export function EditCourseLessonsTab({ courseId }: { courseId: string }) {
       <Paper variant="outlined">
         {lessons.length === 0 && !adding ? (
           <Box sx={{ p: 3, textAlign: 'center' }}>
-            <Typography color="text.secondary">
+            <Typography sx={{
+              color: "text.secondary"
+            }}>
               {t('admin.editCoursePage.lessons.empty')}
             </Typography>
           </Box>

@@ -6,7 +6,10 @@ import { organizationClient } from '../app/organization/organizationClient';
 import type { OrganizationConfig } from '../app/organization/types';
 
 export function OrgConfigLayout() {
-  const { orgConfig, locale } = useLoaderData() as { orgConfig: OrganizationConfig; locale: string };
+  const { orgConfig, locale } = useLoaderData() as {
+    orgConfig: OrganizationConfig;
+    locale: string;
+  };
   const { revalidate } = useRevalidator();
 
   const theme = createMuiThemeForOrganization(orgConfig);

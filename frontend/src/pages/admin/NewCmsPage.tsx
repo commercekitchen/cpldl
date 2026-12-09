@@ -48,7 +48,13 @@ interface FormOptions {
 
 function SectionHeader({ children }: { children: React.ReactNode }) {
   return (
-    <Typography variant="subtitle1" fontWeight={600} sx={{ mt: 3, mb: 1 }}>
+    <Typography
+      variant="subtitle1"
+      sx={{
+        fontWeight: 600,
+        mt: 3,
+        mb: 1
+      }}>
       {children}
     </Typography>
   );
@@ -72,10 +78,18 @@ export default function AdminNewCmsPage() {
         if (!res.ok) throw new Error();
         return res.json() as Promise<{ options: FormOptions }>;
       })
-      .then((data) => { if (!cancelled) setOptions(data.options); })
-      .catch(() => { if (!cancelled) setOptionsError('Failed to load form options.'); })
-      .finally(() => { if (!cancelled) setOptionsLoading(false); });
-    return () => { cancelled = true; };
+      .then((data) => {
+        if (!cancelled) setOptions(data.options);
+      })
+      .catch(() => {
+        if (!cancelled) setOptionsError('Failed to load form options.');
+      })
+      .finally(() => {
+        if (!cancelled) setOptionsLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const handleChange = <K extends keyof FormState>(field: K, value: FormState[K]) => {
@@ -104,7 +118,7 @@ export default function AdminNewCmsPage() {
         }),
       });
 
-      const data = await res.json() as { cms_page?: { id: number }; errors?: string[] };
+      const data = (await res.json()) as { cms_page?: { id: number }; errors?: string[] };
 
       if (!res.ok) {
         setSaveErrors(data.errors ?? ['Failed to save page.']);
@@ -133,7 +147,9 @@ export default function AdminNewCmsPage() {
         Back to Pages
       </Button>
 
-      <Typography variant="h4" gutterBottom>New Page</Typography>
+      <Typography variant="h4" gutterBottom>
+        New Page
+      </Typography>
 
       {optionsLoading && <PageLoader />}
       {optionsError && <Alert severity="error">{optionsError}</Alert>}
@@ -143,7 +159,9 @@ export default function AdminNewCmsPage() {
           {saveErrors.length > 0 && (
             <Alert severity="error" sx={{ mb: 2 }}>
               <ul style={{ margin: 0, paddingLeft: 20 }}>
-                {saveErrors.map((e, i) => <li key={i}>{e}</li>)}
+                {saveErrors.map((e, i) => (
+                  <li key={i}>{e}</li>
+                ))}
               </ul>
             </Alert>
           )}
@@ -155,9 +173,11 @@ export default function AdminNewCmsPage() {
               value={form.title}
               onChange={(e) => handleChange('title', e.target.value)}
               disabled={saving}
-              inputProps={{ maxLength: 90 }}
               fullWidth
               required
+              slotProps={{
+                htmlInput: { maxLength: 90 },
+              }}
             />
             <FormControl fullWidth disabled={saving}>
               <InputLabel>Language</InputLabel>
@@ -167,7 +187,9 @@ export default function AdminNewCmsPage() {
                 onChange={(e) => handleChange('languageId', e.target.value as number)}
               >
                 {options.languages.map((l) => (
-                  <MenuItem key={l.id} value={l.id}>{l.name}</MenuItem>
+                  <MenuItem key={l.id} value={l.id}>
+                    {l.name}
+                  </MenuItem>
                 ))}
               </Select>
             </FormControl>
@@ -199,7 +221,9 @@ export default function AdminNewCmsPage() {
                 onChange={(e) => handleChange('pubStatus', e.target.value)}
               >
                 {PUB_STATUS_OPTIONS.map((o) => (
-                  <MenuItem key={o.value} value={o.value}>{o.label}</MenuItem>
+                  <MenuItem key={o.value} value={o.value}>
+                    {o.label}
+                  </MenuItem>
                 ))}
               </Select>
             </FormControl>
@@ -214,20 +238,24 @@ export default function AdminNewCmsPage() {
               value={form.seoPageTitle}
               onChange={(e) => handleChange('seoPageTitle', e.target.value)}
               disabled={saving}
-              inputProps={{ maxLength: 90 }}
               helperText={`${form.seoPageTitle.length}/90`}
               fullWidth
+              slotProps={{
+                htmlInput: { maxLength: 90 },
+              }}
             />
             <TextField
               label="Meta Description"
               value={form.metaDesc}
               onChange={(e) => handleChange('metaDesc', e.target.value)}
               disabled={saving}
-              inputProps={{ maxLength: 156 }}
               helperText={`${form.metaDesc.length}/156`}
               multiline
               minRows={2}
               fullWidth
+              slotProps={{
+                htmlInput: { maxLength: 156 },
+              }}
             />
           </Box>
 

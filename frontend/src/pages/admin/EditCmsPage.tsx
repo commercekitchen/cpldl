@@ -40,7 +40,13 @@ interface FormOptions {
 
 function SectionHeader({ children }: { children: React.ReactNode }) {
   return (
-    <Typography variant="subtitle1" fontWeight={600} sx={{ mt: 3, mb: 1 }}>
+    <Typography
+      variant="subtitle1"
+      sx={{
+        fontWeight: 600,
+        mt: 3,
+        mb: 1
+      }}>
       {children}
     </Typography>
   );
@@ -207,9 +213,11 @@ export default function AdminEditCmsPage() {
             value={form.title}
             onChange={(e) => handleChange('title', e.target.value)}
             disabled={saving}
-            inputProps={{ maxLength: 90 }}
             fullWidth
             required
+            slotProps={{
+              htmlInput: { maxLength: 90 },
+            }}
           />
           <FormControl fullWidth disabled={saving}>
             <InputLabel>Language</InputLabel>
@@ -270,20 +278,24 @@ export default function AdminEditCmsPage() {
             value={form.seoPageTitle}
             onChange={(e) => handleChange('seoPageTitle', e.target.value)}
             disabled={saving}
-            inputProps={{ maxLength: 90 }}
             helperText={`${form.seoPageTitle.length}/90`}
             fullWidth
+            slotProps={{
+              htmlInput: { maxLength: 90 },
+            }}
           />
           <TextField
             label="Meta Description"
             value={form.metaDesc}
             onChange={(e) => handleChange('metaDesc', e.target.value)}
             disabled={saving}
-            inputProps={{ maxLength: 156 }}
             helperText={`${form.metaDesc.length}/156`}
             multiline
             minRows={2}
             fullWidth
+            slotProps={{
+              htmlInput: { maxLength: 156 },
+            }}
           />
         </Box>
 

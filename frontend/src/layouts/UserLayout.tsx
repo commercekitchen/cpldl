@@ -619,7 +619,9 @@ export function UserLayout() {
                   ))}
                 </Box>
               ) : (
-                <Typography variant="body2" color="text.secondary">
+                <Typography variant="body2" sx={{
+                  color: "text.secondary"
+                }}>
                   {t('footer.linksComingSoon')}
                 </Typography>
               )}
@@ -642,8 +644,10 @@ export function UserLayout() {
                     component={NavLink}
                     to="/login"
                     variant="body2"
-                    color="text.secondary"
                     underline="hover"
+                    sx={{
+                      color: "text.secondary"
+                    }}
                   >
                     Sign In
                   </MuiLink>

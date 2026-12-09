@@ -225,7 +225,12 @@ export function RichTextEditor({ label, value, onChange, disabled, helperText }:
         </Box>
       </Box>
       {helperText && <FormHelperText>{helperText}</FormHelperText>}
-      <Dialog open={linkDialogOpen} onClose={() => setLinkDialogOpen(false)} maxWidth="sm" fullWidth>
+      <Dialog
+        open={linkDialogOpen}
+        onClose={() => setLinkDialogOpen(false)}
+        maxWidth="sm"
+        fullWidth
+      >
         <DialogTitle>{editor?.isActive('link') ? 'Edit link' : 'Insert link'}</DialogTitle>
         <DialogContent>
           <Stack spacing={2} sx={{ mt: 1 }}>
@@ -248,10 +253,7 @@ export function RichTextEditor({ label, value, onChange, disabled, helperText }:
             />
             <FormControlLabel
               control={
-                <Checkbox
-                  checked={linkNewTab}
-                  onChange={(e) => setLinkNewTab(e.target.checked)}
-                />
+                <Checkbox checked={linkNewTab} onChange={(e) => setLinkNewTab(e.target.checked)} />
               }
               label="Open in a new tab"
             />
@@ -259,7 +261,11 @@ export function RichTextEditor({ label, value, onChange, disabled, helperText }:
         </DialogContent>
         <DialogActions>
           <Button onClick={() => setLinkDialogOpen(false)}>Cancel</Button>
-          <Button onClick={handleLinkSave} variant="contained" disabled={!linkUrl.trim() || !linkText.trim()}>
+          <Button
+            onClick={handleLinkSave}
+            variant="contained"
+            disabled={!linkUrl.trim() || !linkText.trim()}
+          >
             Save
           </Button>
         </DialogActions>

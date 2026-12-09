@@ -102,7 +102,9 @@ export default function Search() {
       )}
 
       {!query && (
-        <Typography variant="body1" color="text.secondary">
+        <Typography variant="body1" sx={{
+          color: "text.secondary"
+        }}>
           Enter a search term to see results.
         </Typography>
       )}
@@ -148,7 +150,9 @@ export default function Search() {
       )}
 
       {!loading && !error && query && !hasResults && (
-        <Typography variant="body1" color="text.secondary">
+        <Typography variant="body1" sx={{
+          color: "text.secondary"
+        }}>
           No results found.
         </Typography>
       )}

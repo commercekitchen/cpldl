@@ -47,15 +47,27 @@ export function createAppRouter() {
               { path: 'reports', lazy: lazyPage(() => import('../../pages/admin/Reports')) },
               { path: 'courses', lazy: lazyPage(() => import('../../pages/admin/Courses')) },
               { path: 'courses/new', lazy: lazyPage(() => import('../../pages/admin/NewCourse')) },
-              { path: 'courses/:courseId/edit', lazy: lazyPage(() => import('../../pages/admin/EditCourse')) },
-              { path: 'courses/:courseId/lessons/:lessonId/edit', lazy: lazyPage(() => import('../../pages/admin/EditLesson')) },
+              {
+                path: 'courses/:courseId/edit',
+                lazy: lazyPage(() => import('../../pages/admin/EditCourse')),
+              },
+              {
+                path: 'courses/:courseId/lessons/:lessonId/edit',
+                lazy: lazyPage(() => import('../../pages/admin/EditLesson')),
+              },
               { path: 'pla-catalog', lazy: lazyPage(() => import('../../pages/admin/PlaCatalog')) },
               { path: 'users', lazy: lazyPage(() => import('../../pages/admin/Users')) },
               { path: 'settings', lazy: lazyPage(() => import('../../pages/admin/Settings')) },
               { path: 'categories', lazy: lazyPage(() => import('../../pages/admin/Categories')) },
               { path: 'cms_pages', lazy: lazyPage(() => import('../../pages/admin/CmsPages')) },
-              { path: 'cms_pages/new', lazy: lazyPage(() => import('../../pages/admin/NewCmsPage')) },
-              { path: 'cms_pages/:pageId/edit', lazy: lazyPage(() => import('../../pages/admin/EditCmsPage')) },
+              {
+                path: 'cms_pages/new',
+                lazy: lazyPage(() => import('../../pages/admin/NewCmsPage')),
+              },
+              {
+                path: 'cms_pages/:pageId/edit',
+                lazy: lazyPage(() => import('../../pages/admin/EditCmsPage')),
+              },
             ],
           },
           {

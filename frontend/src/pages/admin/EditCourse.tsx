@@ -67,11 +67,15 @@ export default function AdminEditCourse() {
   const { t } = useTranslation();
 
   const [course, setCourse] = useState<CourseDetail | null>(null);
-  const [options, setOptions] = useState<FormOptions>({ languages: [], categories: [], topics: [] });
+  const [options, setOptions] = useState<FormOptions>({
+    languages: [],
+    categories: [],
+    topics: [],
+  });
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [searchParams] = useSearchParams();
-  const [tab, setTab] = useState(() => searchParams.get('tab') === 'lessons' ? 1 : 0);
+  const [tab, setTab] = useState(() => (searchParams.get('tab') === 'lessons' ? 1 : 0));
 
   useEffect(() => {
     if (!courseId) return;
@@ -95,7 +99,9 @@ export default function AdminEditCourse() {
         if (!cancelled) setLoading(false);
       });
 
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [courseId, t]);
 
   return (
@@ -119,7 +125,11 @@ export default function AdminEditCourse() {
 
       {!loading && !loadError && course && (
         <>
-          <Tabs value={tab} onChange={(_, v: number) => setTab(v)} sx={{ mb: 3, borderBottom: 1, borderColor: 'divider' }}>
+          <Tabs
+            value={tab}
+            onChange={(_, v: number) => setTab(v)}
+            sx={{ mb: 3, borderBottom: 1, borderColor: 'divider' }}
+          >
             <Tab label={t('admin.editCoursePage.tabDetails')} />
             <Tab label={t('admin.editCoursePage.tabLessons')} />
           </Tabs>
@@ -133,9 +143,7 @@ export default function AdminEditCourse() {
               onOptionsChanged={setOptions}
             />
           )}
-          {tab === 1 && (
-            <EditCourseLessonsTab courseId={courseId!} />
-          )}
+          {tab === 1 && <EditCourseLessonsTab courseId={courseId!} />}
         </>
       )}
     </Box>

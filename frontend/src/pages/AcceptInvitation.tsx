@@ -31,7 +31,9 @@ export default function AcceptInvitation() {
   if (!token) {
     return (
       <Container maxWidth="sm" sx={{ py: { xs: 4, sm: 6 } }}>
-        <Alert severity="error" role="alert">{t('auth.invalidInvitationToken')}</Alert>
+        <Alert severity="error" role="alert">
+          {t('auth.invalidInvitationToken')}
+        </Alert>
       </Container>
     );
   }
@@ -55,7 +57,7 @@ export default function AcceptInvitation() {
         }),
       });
       if (!res.ok) {
-        const body = await res.json().catch(() => null) as { message?: string } | null;
+        const body = (await res.json().catch(() => null)) as { message?: string } | null;
         throw new Error(body?.message ?? t('auth.acceptInvitationError'));
       }
       await migrateGuestProgress((lessonId, courseId) => completeLesson({ lessonId, courseId }));
@@ -85,12 +87,18 @@ export default function AcceptInvitation() {
             <Typography variant="h4" sx={{ mb: 0.75 }}>
               {t('auth.acceptInvitationTitle')}
             </Typography>
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" sx={{
+              color: "text.secondary"
+            }}>
               {t('auth.acceptInvitationSubtitle')}
             </Typography>
           </Box>
 
-          {error ? <Alert severity="error" role="alert">{error}</Alert> : null}
+          {error ? (
+            <Alert severity="error" role="alert">
+              {error}
+            </Alert>
+          ) : null}
 
           <Box component="form" onSubmit={onSubmit}>
             <Stack spacing={2}>

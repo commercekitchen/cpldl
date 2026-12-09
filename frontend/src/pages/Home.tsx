@@ -29,15 +29,16 @@ export default function Home() {
   const surveyRequired = rootData?.orgConfig.features.surveyRequired ?? false;
 
   usePageMetadata({
-    title: subdomain === 'www' ? 'DigitalLearn' : (orgName ? `${orgName} - DigitalLearn` : 'DigitalLearn'),
+    title:
+      subdomain === 'www' ? 'DigitalLearn' : orgName ? `${orgName} - DigitalLearn` : 'DigitalLearn',
   });
   const isSpanish = locale === 'es';
 
   const bannerHeader = isSpanish
-    ? (customText?.homeHeaderEs || customText?.homeHeaderEn)
+    ? customText?.homeHeaderEs || customText?.homeHeaderEn
     : customText?.homeHeaderEn;
   const bannerSubheader = isSpanish
-    ? (customText?.homeSubheaderEs || customText?.homeSubheaderEn)
+    ? customText?.homeSubheaderEs || customText?.homeSubheaderEn
     : customText?.homeSubheaderEn;
 
   const surveyJustCompleted =
@@ -143,7 +144,12 @@ function GetconnectedPromo({ uuid }: { uuid: string }) {
         borderRadius: 2,
       }}
     >
-      <Typography variant="h6" fontWeight={700} sx={{ mb: 1.5 }}>
+      <Typography
+        variant="h6"
+        sx={{
+          fontWeight: 700,
+          mb: 1.5
+        }}>
         {t('home.getconnectedPromo.heading')}
       </Typography>
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>

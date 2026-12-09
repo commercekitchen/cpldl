@@ -121,7 +121,9 @@ export default function AdminUsers() {
       }
       await queryClient.invalidateQueries({ queryKey: ['admin-users'] });
     } catch (err: unknown) {
-      setRoleError(err instanceof Error && err.message ? err.message : t('admin.usersPage.roleError'));
+      setRoleError(
+        err instanceof Error && err.message ? err.message : t('admin.usersPage.roleError'),
+      );
     } finally {
       setUpdatingRoles((prev) => {
         const next = new Set(prev);
@@ -197,17 +199,23 @@ export default function AdminUsers() {
       </Box>
 
       <TextField
-        placeholder={t(showPhone ? 'admin.usersPage.searchPlaceholderPhone' : 'admin.usersPage.searchPlaceholder')}
+        placeholder={t(
+          showPhone
+            ? 'admin.usersPage.searchPlaceholderPhone'
+            : 'admin.usersPage.searchPlaceholder',
+        )}
         value={searchInput}
         onChange={(e) => setSearchInput(e.target.value)}
         size="small"
         sx={{ mb: 2, width: 320 }}
-        InputProps={{
-          startAdornment: (
-            <InputAdornment position="start">
-              <SearchIcon fontSize="small" />
-            </InputAdornment>
-          ),
+        slotProps={{
+          input: {
+            startAdornment: (
+              <InputAdornment position="start">
+                <SearchIcon fontSize="small" />
+              </InputAdornment>
+            ),
+          },
         }}
       />
 
@@ -239,7 +247,11 @@ export default function AdminUsers() {
                 </TableRow>
               ) : users.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={columnCount} align="center" sx={{ py: 4, color: 'text.secondary' }}>
+                  <TableCell
+                    colSpan={columnCount}
+                    align="center"
+                    sx={{ py: 4, color: 'text.secondary' }}
+                  >
                     {t('admin.usersPage.empty')}
                   </TableCell>
                 </TableRow>
@@ -298,7 +310,9 @@ export default function AdminUsers() {
 
       <Dialog open={inviteOpen} onClose={handleInviteClose} fullWidth maxWidth="xs">
         <DialogTitle>{t('admin.usersPage.inviteDialogTitle')}</DialogTitle>
-        <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 2, pt: '16px !important' }}>
+        <DialogContent
+          sx={{ display: 'flex', flexDirection: 'column', gap: 2, pt: '16px !important' }}
+        >
           {inviteError && <Alert severity="error">{inviteError}</Alert>}
           <TextField
             label={t('admin.usersPage.inviteEmailLabel')}

@@ -68,7 +68,9 @@ export default function AdminReports() {
       .finally(() => {
         if (!cancelled) setLoading(false);
       });
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [t]);
 
   async function handleDownload() {

@@ -36,7 +36,12 @@ export function SurveyForm({ survey, onSubmit, onSkip }: Props) {
   };
 
   return (
-    <Box component="form" onSubmit={(e) => { void handleSubmit(e); }}>
+    <Box
+      component="form"
+      onSubmit={(e) => {
+        void handleSubmit(e);
+      }}
+    >
       {survey.questions.map((question, index) => {
         if (question.type === 'radio') {
           return (
@@ -52,7 +57,11 @@ export function SurveyForm({ survey, onSubmit, onSkip }: Props) {
         return null;
       })}
 
-      {error && <Alert severity="error" role="alert" sx={{ mb: 2 }}>{error}</Alert>}
+      {error && (
+        <Alert severity="error" role="alert" sx={{ mb: 2 }}>
+          {error}
+        </Alert>
+      )}
 
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
         <Button

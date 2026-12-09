@@ -18,12 +18,15 @@ export function LocaleProvider({
     void i18n.changeLanguage(initialLocale);
   }, [initialLocale]);
 
-  const setLocale = useCallback(async (next: string) => {
-    const confirmed = await updateLocale(next);
-    setLocaleState(confirmed);
-    await i18n.changeLanguage(confirmed);
-    onAfterChange?.();
-  }, [onAfterChange]);
+  const setLocale = useCallback(
+    async (next: string) => {
+      const confirmed = await updateLocale(next);
+      setLocaleState(confirmed);
+      await i18n.changeLanguage(confirmed);
+      onAfterChange?.();
+    },
+    [onAfterChange],
+  );
 
   return <LocaleContext.Provider value={{ locale, setLocale }}>{children}</LocaleContext.Provider>;
 }

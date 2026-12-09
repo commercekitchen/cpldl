@@ -141,7 +141,9 @@ export default function AdminEditLesson() {
         if (!cancelled) setLoading(false);
       });
 
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [courseId, lessonId, t]);
 
   // Stable ref so the interval always sees the latest lesson without being in the dep array
@@ -163,9 +165,11 @@ export default function AdminEditLesson() {
           `/api/v1/admin/courses/${courseId}/lessons/${lessonId}/storyline_status`,
         );
         if (!res.ok) return;
-        const data = await res.json() as StorylineStatus;
+        const data = (await res.json()) as StorylineStatus;
         setLesson((prev) => (prev ? { ...prev, ...data } : prev));
-      } catch { /* ignore polling errors */ }
+      } catch {
+        /* ignore polling errors */
+      }
     }, POLL_INTERVAL_MS);
 
     return () => clearInterval(timer);
@@ -195,7 +199,7 @@ export default function AdminEditLesson() {
         }),
       });
 
-      const data = await res.json() as LessonDetail & { errors?: string[] };
+      const data = (await res.json()) as LessonDetail & { errors?: string[] };
 
       if (!res.ok) {
         setSaveErrors(data.errors ?? [t('admin.editLessonPage.saveError')]);
@@ -224,7 +228,7 @@ export default function AdminEditLesson() {
         body: formData,
       });
 
-      const data = await res.json() as LessonDetail & { errors?: string[] };
+      const data = (await res.json()) as LessonDetail & { errors?: string[] };
 
       if (!res.ok) {
         setStorylineUploadError(
@@ -266,7 +270,9 @@ export default function AdminEditLesson() {
           {saveErrors.length > 0 && (
             <Alert severity="error" sx={{ mb: 2 }}>
               <ul style={{ margin: 0, paddingLeft: 20 }}>
-                {saveErrors.map((e, i) => <li key={i}>{e}</li>)}
+                {saveErrors.map((e, i) => (
+                  <li key={i}>{e}</li>
+                ))}
               </ul>
             </Alert>
           )}
@@ -278,40 +284,55 @@ export default function AdminEditLesson() {
               value={form.title ?? ''}
               onChange={(e) => handleChange('title', e.target.value)}
               disabled={saving}
-              inputProps={{ maxLength: 100 }}
               fullWidth
+              slotProps={{
+                htmlInput: { maxLength: 100 },
+              }}
             />
             <TextField
               label={t('admin.editLessonPage.fieldSummary')}
               value={form.summary ?? ''}
               onChange={(e) => handleChange('summary', e.target.value)}
               disabled={saving}
-              inputProps={{ maxLength: 255 }}
               multiline
               minRows={2}
               fullWidth
+              slotProps={{
+                htmlInput: { maxLength: 255 },
+              }}
             />
             <TextField
               label={t('admin.editLessonPage.fieldDuration')}
               type="number"
               value={form.duration ?? ''}
-              onChange={(e) => handleChange('duration', e.target.value ? Number(e.target.value) : null)}
+              onChange={(e) =>
+                handleChange('duration', e.target.value ? Number(e.target.value) : null)
+              }
               disabled={saving}
-              inputProps={{ min: 1 }}
               sx={{ maxWidth: 220 }}
+              slotProps={{
+                htmlInput: { min: 1 },
+              }}
             />
           </Box>
 
           <Divider sx={{ my: 3 }} />
 
           {/* Storyline upload */}
-          <Typography variant="subtitle1" fontWeight={600} sx={{ mb: 1 }}>
+          <Typography
+            variant="subtitle1"
+            sx={{
+              fontWeight: 600,
+              mb: 1
+            }}>
             {t('admin.editLessonPage.storyline.label')}
           </Typography>
 
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
             {lesson.storylineFilename && (
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" sx={{
+                color: "text.secondary"
+              }}>
                 {t('admin.editLessonPage.storyline.currentFile')}:{' '}
                 <strong>{lesson.storylineFilename}</strong>
               </Typography>
@@ -320,7 +341,9 @@ export default function AdminEditLesson() {
             <StorylineStatusBadge lesson={lesson} />
 
             {storylineUploadError && (
-              <Alert severity="error" sx={{ mt: 0.5 }}>{storylineUploadError}</Alert>
+              <Alert severity="error" sx={{ mt: 0.5 }}>
+                {storylineUploadError}
+              </Alert>
             )}
 
             <Box sx={{ mt: 1 }}>
@@ -328,9 +351,7 @@ export default function AdminEditLesson() {
                 component="label"
                 variant="outlined"
                 startIcon={
-                  uploadingStoryline
-                    ? <CircularProgress size={16} />
-                    : <CloudUploadIcon />
+                  uploadingStoryline ? <CircularProgress size={16} /> : <CloudUploadIcon />
                 }
                 disabled={uploadingStoryline}
                 size="small"
@@ -358,7 +379,12 @@ export default function AdminEditLesson() {
           <Divider sx={{ my: 3 }} />
 
           {/* SEO */}
-          <Typography variant="subtitle1" fontWeight={600} sx={{ mb: 2 }}>
+          <Typography
+            variant="subtitle1"
+            sx={{
+              fontWeight: 600,
+              mb: 2
+            }}>
             SEO
           </Typography>
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -367,42 +393,37 @@ export default function AdminEditLesson() {
               value={form.seoPageTitle ?? ''}
               onChange={(e) => handleChange('seoPageTitle', e.target.value)}
               disabled={saving}
-              inputProps={{ maxLength: 90 }}
               fullWidth
+              slotProps={{
+                htmlInput: { maxLength: 90 },
+              }}
             />
             <TextField
               label={t('admin.editLessonPage.fieldMetaDesc')}
               value={form.metaDesc ?? ''}
               onChange={(e) => handleChange('metaDesc', e.target.value)}
               disabled={saving}
-              inputProps={{ maxLength: 156 }}
               multiline
               minRows={2}
               fullWidth
+              slotProps={{
+                htmlInput: { maxLength: 156 },
+              }}
             />
           </Box>
 
           <Divider sx={{ my: 3 }} />
 
           <Box sx={{ display: 'flex', gap: 2 }}>
-            <Button
-              variant="contained"
-              onClick={() => void handleSave()}
-              disabled={saving}
-            >
+            <Button variant="contained" onClick={() => void handleSave()} disabled={saving}>
               {saving ? t('admin.editLessonPage.saving') : t('admin.editLessonPage.save')}
             </Button>
-            <Button
-              variant="outlined"
-              onClick={() => form && setForm(lesson)}
-              disabled={saving}
-            >
+            <Button variant="outlined" onClick={() => form && setForm(lesson)} disabled={saving}>
               {t('admin.editLessonPage.discard')}
             </Button>
           </Box>
         </Paper>
       )}
-
     </Box>
   );
 }

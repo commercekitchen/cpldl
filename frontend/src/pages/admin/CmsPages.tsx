@@ -61,13 +61,13 @@ export default function AdminCmsPages() {
       .finally(() => setLoading(false));
   }, []);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    load();
+  }, [load]);
 
   const handlePubStatusChange = async (pageId: number, newStatus: string) => {
     const original = pages;
-    setPages((prev) =>
-      prev.map((p) => (p.id === pageId ? { ...p, pub_status: newStatus } : p)),
-    );
+    setPages((prev) => prev.map((p) => (p.id === pageId ? { ...p, pub_status: newStatus } : p)));
 
     const res = await apiFetch(`/api/v1/admin/cms_pages/${pageId}`, {
       method: 'PATCH',
@@ -111,7 +111,13 @@ export default function AdminCmsPages() {
             {pages.length === 0 && (
               <TableRow>
                 <TableCell colSpan={5}>
-                  <Typography variant="body2" color="text.secondary" sx={{ py: 2, textAlign: 'center' }}>
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      color: "text.secondary",
+                      py: 2,
+                      textAlign: 'center'
+                    }}>
                     No pages yet.
                   </Typography>
                 </TableCell>
@@ -136,7 +142,9 @@ export default function AdminCmsPages() {
                     sx={{ minWidth: 130 }}
                   >
                     {PUB_STATUS_OPTIONS.map((o) => (
-                      <MenuItem key={o.value} value={o.value}>{o.label}</MenuItem>
+                      <MenuItem key={o.value} value={o.value}>
+                        {o.label}
+                      </MenuItem>
                     ))}
                   </Select>
                 </TableCell>

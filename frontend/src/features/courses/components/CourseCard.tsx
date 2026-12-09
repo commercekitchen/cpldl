@@ -101,26 +101,32 @@ export function CourseCard({
         sx={{ flex: '1 1 auto', display: 'flex', flexDirection: 'column', minHeight: 0 }}
       >
         <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 1, mb: 1 }}>
-          <Typography variant="h6" component="h3">{course.title}</Typography>
+          <Typography variant="h6" component="h3">
+            {course.title}
+          </Typography>
           {course.completed && <CourseCompletedBadge />}
         </Box>
         {course.completed && course.completedAt && (
-          <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+          <Typography
+            variant="body2"
+            sx={{
+              color: "text.secondary",
+              mb: 1
+            }}>
             {t('courses.completedOn', { date: formatCompletedDate(course.completedAt, locale) })}
           </Typography>
         )}
         {course.summary && (
           <Typography
             variant="body2"
-            color="text.secondary"
             sx={{
+              color: "text.secondary",
               mb: 2,
               display: '-webkit-box',
               WebkitLineClamp: 2,
               WebkitBoxOrient: 'vertical',
-              overflow: 'hidden',
-            }}
-          >
+              overflow: 'hidden'
+            }}>
             {course.summary}
           </Typography>
         )}
@@ -178,10 +184,7 @@ export function CourseCard({
             component="img"
             src={attLogo}
             alt="ATT logo"
-            width={45}
-            height={16}
-            sx={{ height: 16, width: 'auto' }}
-          />
+            sx={{ height: 16, width: 'auto' }} />
         </Box>
       ) : null}
       {content}

@@ -85,7 +85,9 @@ export function LessonCard({
                 onPlayLesson(lesson);
               }}
               aria-label={
-                lesson.completed ? `${t('lessons.replay')} ${lesson.title}` : `${t('lessons.playLesson')} ${lesson.title}`
+                lesson.completed
+                  ? `${t('lessons.replay')} ${lesson.title}`
+                  : `${t('lessons.playLesson')} ${lesson.title}`
               }
               sx={{
                 color: '#fff',
@@ -111,26 +113,32 @@ export function LessonCard({
         sx={{ flex: '1 1 auto', display: 'flex', flexDirection: 'column', minHeight: 0 }}
       >
         <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 1, mb: 1 }}>
-          <Typography variant="h6" component="h3">{lesson.title}</Typography>
+          <Typography variant="h6" component="h3">
+            {lesson.title}
+          </Typography>
           {lesson.completed && <CourseCompletedBadge />}
         </Box>
         {lesson.completed && lesson.completedAt && (
-          <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+          <Typography
+            variant="body2"
+            sx={{
+              color: "text.secondary",
+              mb: 1
+            }}>
             {t('courses.completedOn', { date: formatCompletedDate(lesson.completedAt, locale) })}
           </Typography>
         )}
         {lesson.summary && (
           <Typography
             variant="body2"
-            color="text.secondary"
             sx={{
+              color: "text.secondary",
               mb: 2,
               display: '-webkit-box',
               WebkitLineClamp: 2,
               WebkitBoxOrient: 'vertical',
-              overflow: 'hidden',
-            }}
-          >
+              overflow: 'hidden'
+            }}>
             {lesson.summary}
           </Typography>
         )}
@@ -149,7 +157,9 @@ export function LessonCard({
             sx={{ display: 'flex', alignItems: 'center', gap: 1 }}
           >
             <Schedule aria-hidden="true" />
-            <Typography variant="body2" color="text.secondary" aria-hidden="true">
+            <Typography variant="body2" aria-hidden="true" sx={{
+              color: "text.secondary"
+            }}>
               {durationLabel}
             </Typography>
           </Box>
@@ -159,18 +169,30 @@ export function LessonCard({
             sx={{ display: 'flex', alignItems: 'center', gap: 1 }}
           >
             <Speed aria-hidden="true" />
-            <Typography variant="body2" color="text.secondary" aria-hidden="true">
+            <Typography variant="body2" aria-hidden="true" sx={{
+              color: "text.secondary"
+            }}>
               {levelLabel}
             </Typography>
           </Box>
         </Box>
         {metadata && <Box>{metadata}</Box>}
         {lesson.courseId && (lessonPosition || lesson.courseTitle) ? (
-          <Typography variant="body2" color="text.secondary" sx={{ mt: 2 }}>
+          <Typography
+            variant="body2"
+            sx={{
+              color: "text.secondary",
+              mt: 2
+            }}>
             {lessonPosition ? `Lesson ${lessonPosition.index} of ${lessonPosition.total}` : null}
             {lessonPosition && !hideCourseContext && lesson.courseTitle ? ' · ' : null}
             {!hideCourseContext && lesson.courseTitle ? (
-              <Link component={RouterLink} to={`/courses/${lesson.courseId}`} underline="hover" color="inherit">
+              <Link
+                component={RouterLink}
+                to={`/courses/${lesson.courseId}`}
+                underline="hover"
+                color="inherit"
+              >
                 {lesson.courseTitle}
               </Link>
             ) : null}
@@ -210,10 +232,7 @@ export function LessonCard({
             component="img"
             src={attLogo}
             alt="ATT logo"
-            width={45}
-            height={16}
-            sx={{ height: 16, width: 'auto' }}
-          />
+            sx={{ height: 16, width: 'auto' }} />
         </Box>
       ) : null}
       {content}

@@ -56,9 +56,7 @@ export default function Signup() {
         }
       });
 
-      await migrateGuestProgress((lessonId, courseId) =>
-        completeLesson({ lessonId, courseId }),
-      );
+      await migrateGuestProgress((lessonId, courseId) => completeLesson({ lessonId, courseId }));
       await refresh();
       navigate(from, { replace: true });
     } catch (err: unknown) {
@@ -78,8 +76,7 @@ export default function Signup() {
           border: '1px solid',
           borderColor: 'divider',
           borderRadius: 3,
-          background:
-            'linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(249,250,251,1) 100%)',
+          background: 'linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(249,250,251,1) 100%)',
         }}
       >
         <Stack spacing={2.5}>
@@ -87,12 +84,21 @@ export default function Signup() {
             <Typography variant="h4" component="h1" sx={{ mb: 0.75 }}>
               {t('auth.createAccount')}
             </Typography>
-            <Typography variant="body2" color="text.secondary">
+            <Typography
+              variant="body2"
+              sx={{
+                color: 'text.secondary',
+              }}
+            >
               {t('auth.signupSubtitle')}
             </Typography>
           </Box>
 
-          {error ? <Alert severity="error" role="alert">{error}</Alert> : null}
+          {error ? (
+            <Alert severity="error" role="alert">
+              {error}
+            </Alert>
+          ) : null}
 
           <Box component="form" onSubmit={onSubmit}>
             <Stack spacing={2}>
@@ -128,15 +134,33 @@ export default function Signup() {
                 helperText={passwordMismatch ? t('auth.passwordsMustMatch') : undefined}
               />
 
-              <Button type="submit" variant="contained" size="large" disabled={submitting} fullWidth>
+              <Button
+                type="submit"
+                variant="contained"
+                size="large"
+                disabled={submitting}
+                fullWidth
+              >
                 {submitting ? t('auth.creatingAccount') : t('auth.createAccount')}
               </Button>
             </Stack>
           </Box>
 
-          <Typography variant="body2" color="text.secondary">
+          <Typography
+            variant="body2"
+            sx={{
+              color: 'text.secondary',
+            }}
+          >
             {t('auth.alreadyHaveAccount')}{' '}
-            <Button component={Link} to="/login" size="small" variant="text" sx={{ p: 0, minWidth: 0 }}>
+            <Button
+              component={Link}
+              nativeButton={false}
+              to="/login"
+              size="small"
+              variant="text"
+              sx={{ p: 0, minWidth: 0 }}
+            >
               {t('auth.login')}
             </Button>
           </Typography>

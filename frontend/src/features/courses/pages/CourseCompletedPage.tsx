@@ -52,17 +52,41 @@ export function CourseCompletedPage() {
         }}
       >
         <CheckCircle sx={{ fontSize: 80, color: 'primary.contrastText', mb: 3 }} />
-        <Typography variant="h5" color="primary.contrastText" sx={{ fontWeight: 400, mb: 0.5 }}>
+        <Typography
+          variant="h5"
+          sx={{
+            color: "primary.contrastText",
+            fontWeight: 400,
+            mb: 0.5
+          }}>
           Congratulations
         </Typography>
-        <Typography variant="body1" color="primary.contrastText" sx={{ opacity: 0.85, mb: 1.5 }}>
+        <Typography
+          variant="body1"
+          sx={{
+            color: "primary.contrastText",
+            opacity: 0.85,
+            mb: 1.5
+          }}>
           You've Completed
         </Typography>
-        <Typography variant="h4" color="primary.contrastText" sx={{ fontWeight: 700, mb: 1 }}>
+        <Typography
+          variant="h4"
+          sx={{
+            color: "primary.contrastText",
+            fontWeight: 700,
+            mb: 1
+          }}>
           {course?.title ?? 'this course'}
         </Typography>
         {course && (
-          <Typography variant="body1" color="primary.contrastText" sx={{ opacity: 0.85, mb: 2 }}>
+          <Typography
+            variant="body1"
+            sx={{
+              color: "primary.contrastText",
+              opacity: 0.85,
+              mb: 2
+            }}>
             {t('courses.completedInDuration', {
               duration: formatDurationMinutes(Number(course.totalDuration), t),
             })}
@@ -114,10 +138,13 @@ export function CourseCompletedPage() {
         </Typography>
         {course?.description && (
           <Box
-            color="text.secondary"
-            sx={{ mb: 3, '& p': { mt: 0 }, '& p:last-child': { mb: 0 } }}
             dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(course.description) }}
-          />
+            sx={{
+              color: "text.secondary",
+              mb: 3,
+              '& p': { mt: 0 },
+              '& p:last-child': { mb: 0 }
+            }} />
         )}
         {course && <CourseStats course={course} showLessons />}
 
@@ -137,11 +164,7 @@ export function CourseCompletedPage() {
               {course?.title ?? 'Back to Course'}
             </Button>
           )}
-          <Button
-            variant="contained"
-            startIcon={<Search />}
-            onClick={() => navigate('/courses')}
-          >
+          <Button variant="contained" startIcon={<Search />} onClick={() => navigate('/courses')}>
             Search for more courses
           </Button>
         </Box>

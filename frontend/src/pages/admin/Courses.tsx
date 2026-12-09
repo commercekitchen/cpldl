@@ -94,7 +94,9 @@ export default function AdminCourses() {
       .finally(() => {
         if (!cancelled) setLoading(false);
       });
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [t]);
 
   const handleSort = (key: SortKey) => {
@@ -108,9 +110,7 @@ export default function AdminCourses() {
 
   const handlePubStatus = useCallback(
     async (courseId: number, pubStatus: string, previousPubStatus: string) => {
-      setCourses((prev) =>
-        prev.map((c) => (c.id === courseId ? { ...c, pubStatus } : c)),
-      );
+      setCourses((prev) => prev.map((c) => (c.id === courseId ? { ...c, pubStatus } : c)));
       try {
         const res = await apiFetch(`/api/v1/admin/courses/${courseId}/pub_status`, {
           method: 'PATCH',
@@ -147,9 +147,7 @@ export default function AdminCourses() {
   return (
     <Box>
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 2 }}>
-        <Typography variant="h4">
-          {t('admin.courses')}
-        </Typography>
+        <Typography variant="h4">{t('admin.courses')}</Typography>
         <Button
           variant="contained"
           startIcon={<AddIcon />}
@@ -192,7 +190,11 @@ export default function AdminCourses() {
                   <TableCell>{course.language ?? '—'}</TableCell>
                   <TableCell>
                     {course.imported ? (
-                      <Chip label={t('admin.adminCoursesPage.imported')} color="primary" size="small" />
+                      <Chip
+                        label={t('admin.adminCoursesPage.imported')}
+                        color="primary"
+                        size="small"
+                      />
                     ) : (
                       <Chip label={t('admin.adminCoursesPage.custom')} size="small" />
                     )}

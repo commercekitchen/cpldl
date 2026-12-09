@@ -95,7 +95,6 @@ export function CourseSearchBar({
           {...params}
           placeholder="Search courses"
           inputRef={inputRef}
-          inputProps={{ ...params.inputProps, 'aria-label': 'Search courses' }}
           onKeyDown={(event) => {
             if (event.key === 'Enter') {
               const q = value.trim();
@@ -103,8 +102,10 @@ export function CourseSearchBar({
             }
           }}
           slotProps={{
+            ...params.slotProps,
+
             input: {
-              ...params.InputProps,
+              ...params.slotProps.input,
               startAdornment: (
                 <InputAdornment position="start" sx={{ ml: 0.5 }}>
                   <SearchIcon fontSize="small" color="action" />
@@ -113,7 +114,7 @@ export function CourseSearchBar({
               endAdornment: (
                 <>
                   {loading ? <CircularProgress color="inherit" size={16} /> : null}
-                  {params.InputProps.endAdornment}
+                  {params.slotProps.input.endAdornment}
                 </>
               ),
               sx: {
@@ -121,6 +122,8 @@ export function CourseSearchBar({
                 pr: 1,
               },
             },
+
+            htmlInput: { ...params.slotProps.htmlInput, 'aria-label': 'Search courses' },
           }}
           fullWidth={fullWidth}
           size="medium"

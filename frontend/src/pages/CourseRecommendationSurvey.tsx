@@ -59,7 +59,12 @@ function CourseRecommendationSurveyInner() {
       <Typography variant="h4" component="h1" sx={{ mb: 1 }}>
         {t('survey.pageTitle')}
       </Typography>
-      <Typography variant="body1" color="text.secondary" sx={{ mb: 4 }}>
+      <Typography
+        variant="body1"
+        sx={{
+          color: "text.secondary",
+          mb: 4
+        }}>
         {t('survey.instructions')}
       </Typography>
 
@@ -72,11 +77,7 @@ function CourseRecommendationSurveyInner() {
       {error && <Alert severity="error">{t('survey.loadError')}</Alert>}
 
       {!loading && !error && survey && (
-        <SurveyForm
-          survey={survey}
-          onSubmit={handleSubmit}
-          onSkip={handleSkip}
-        />
+        <SurveyForm survey={survey} onSubmit={handleSubmit} onSkip={handleSkip} />
       )}
     </Container>
   );

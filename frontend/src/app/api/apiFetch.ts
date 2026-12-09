@@ -1,16 +1,16 @@
 function csrfMetaToken(): string | null {
-  if (typeof document === "undefined") return null;
+  if (typeof document === 'undefined') return null;
   const el = document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]');
   return el?.content ?? null;
 }
 
 function requestMethod(input: RequestInfo, init: RequestInit): string {
-  const method = init.method ?? (input instanceof Request ? input.method : "GET");
+  const method = init.method ?? (input instanceof Request ? input.method : 'GET');
   return method.toUpperCase();
 }
 
 function needsCsrf(method: string): boolean {
-  return method === "POST" || method === "PUT" || method === "PATCH" || method === "DELETE";
+  return method === 'POST' || method === 'PUT' || method === 'PATCH' || method === 'DELETE';
 }
 
 let cachedCsrfToken: string | null = null;
@@ -22,7 +22,7 @@ async function getCsrfToken(): Promise<string | null> {
   if (cachedCsrfToken) return cachedCsrfToken;
 
   if (!pendingCsrfFetch) {
-    pendingCsrfFetch = fetch("/api/v1/csrf", { credentials: "include" })
+    pendingCsrfFetch = fetch('/api/v1/csrf', { credentials: 'include' })
       .then((r) => r.json())
       .then((data: { token?: string }) => {
         cachedCsrfToken = data.token ?? null;
@@ -44,23 +44,23 @@ export function invalidateCsrfCache() {
 
 export async function apiFetch(input: RequestInfo, init: RequestInit = {}) {
   const headers = new Headers(init.headers ?? {});
-  if (!headers.has("Accept")) headers.set("Accept", "application/json");
+  if (!headers.has('Accept')) headers.set('Accept', 'application/json');
 
   const method = requestMethod(input, init);
-  if (needsCsrf(method) && !headers.has("X-CSRF-Token")) {
+  if (needsCsrf(method) && !headers.has('X-CSRF-Token')) {
     const token = await getCsrfToken();
-    if (token) headers.set("X-CSRF-Token", token);
+    if (token) headers.set('X-CSRF-Token', token);
   }
 
   const res = await fetch(input, {
     ...init,
-    credentials: "include",
+    credentials: 'include',
     headers,
   });
 
   if (res.redirected) {
     window.location.assign(res.url);
-    throw new Error("Redirected");
+    throw new Error('Redirected');
   }
 
   return res;

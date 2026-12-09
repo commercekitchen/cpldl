@@ -39,7 +39,9 @@ export function StagingBanner() {
       }}
     >
       <WarningAmberIcon fontSize="small" aria-hidden="true" />
-      <Typography variant="body2" component="span" fontWeight={600}>
+      <Typography variant="body2" component="span" sx={{
+        fontWeight: 600
+      }}>
         Staging environment. Changes made here are not mirrored in Production.
       </Typography>
       <Button
