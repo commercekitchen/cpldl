@@ -48,6 +48,15 @@ Rails.application.routes.draw do
     get '/courses/:course_id/completed', to: 'spa#index'
     get '/lessons/:lesson_id', to: 'spa#index'
     get '/cms_pages/:id', to: 'spa#index'
+
+    # Legacy (pre-SPA) learner URLs that clients may still have bookmarked.
+    # Lesson slugs are globally unique, so the course segment can be dropped.
+    # The `path:` option form (unlike a plain string) preserves the query string.
+    get '/courses/:course_id/lessons/:lesson_id/lesson_complete', to: redirect(path: '/lessons/%{lesson_id}')
+    get '/courses/:course_id/lessons/:lesson_id', to: redirect(path: '/lessons/%{lesson_id}')
+    get '/courses/:course_id/lessons', to: redirect(path: '/courses/%{course_id}')
+    get '/courses/:course_id/skills', to: redirect(path: '/courses/%{course_id}')
+    get '/courses/:course_id/complete', to: redirect(path: '/courses/%{course_id}/completed')
   end
 
   root 'courses#index'
