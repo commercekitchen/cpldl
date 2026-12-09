@@ -88,9 +88,6 @@ gem 'json', '< 3'
 # Tools to make the site an OAuth Provider
 gem 'doorkeeper', '~> 5.8'
 
-# Small JS Runtime
-gem 'mini_racer', platforms: :ruby
-
 # ActiveStorage variants
 gem 'image_processing'
 gem 'ruby-vips'
@@ -116,7 +113,7 @@ group :development, :test do
   gem 'faker'
   gem 'pry'
   gem 'pry-nav'
-  gem 'rspec-rails', '>= 3.8.0'
+  gem 'rspec-rails', '~> 7.1'
   # gem 'sunspot_solr'
   # gem 'spring'
   # gem 'httplog' # Note: uncomment and bundle to see api calls, if needed.

@@ -12,32 +12,6 @@ class Organization < ApplicationRecord
 
   resourcify
 
-  store_attributes :preferences do
-    footer_logo_file_name        String
-    footer_logo_file_size        Integer
-    footer_logo_link             String
-    footer_logo_content_type     String
-    user_survey_enabled          Boolean, default: false
-    user_survey_link             String
-    spanish_survey_link          String
-    custom_certificate_enabled   Boolean, default: false
-    phone_number_users_enabled   Boolean, default: false
-    custom_recommendation_survey Boolean, default: false
-    custom_topics                Boolean, default: false
-    survey_required              Boolean, default: false
-    deidentify_reports           Boolean, default: false
-    trainer_reports_enabled      Boolean, default: false
-    use_spa                      Boolean, default: false
-    home_header_en               String
-    home_subheader_en            String
-    home_header_es               String
-    home_subheader_es            String
-    looker_studio_dashboard_url  String
-    custom_footer_message_en     String
-    custom_footer_message_es     String
-    big_header_logo              Boolean, default: false
-  end
-
   store_accessor :theme_data,
                  :primary_color,
                  :secondary_color,

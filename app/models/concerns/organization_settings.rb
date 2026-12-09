@@ -17,7 +17,17 @@ module OrganizationSettings
                    :custom_recommendation_survey,
                    :custom_topics,
                    :survey_required,
-                   :deidentify_reports
+                   :deidentify_reports,
+                   :trainer_reports_enabled,
+                   :use_spa,
+                   :home_header_en,
+                   :home_subheader_en,
+                   :home_header_es,
+                   :home_subheader_es,
+                   :looker_studio_dashboard_url,
+                   :custom_footer_message_en,
+                   :custom_footer_message_es,
+                   :big_header_logo
   end
 
   # Define methods with type enforcement and default values
@@ -71,4 +81,19 @@ module OrganizationSettings
     ActiveModel::Type::Boolean.new.cast(preferences['deidentify_reports']) || false
   end
   alias deidentify_reports? deidentify_reports
+
+  def trainer_reports_enabled
+    ActiveModel::Type::Boolean.new.cast(preferences['trainer_reports_enabled']) || false
+  end
+  alias trainer_reports_enabled? trainer_reports_enabled
+
+  def use_spa
+    ActiveModel::Type::Boolean.new.cast(preferences['use_spa']) || false
+  end
+  alias use_spa? use_spa
+
+  def big_header_logo
+    ActiveModel::Type::Boolean.new.cast(preferences['big_header_logo']) || false
+  end
+  alias big_header_logo? big_header_logo
 end
