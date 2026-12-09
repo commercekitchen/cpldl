@@ -58,7 +58,7 @@ export function CourseSearchBar({
       try {
         const results = await searchCourseSuggestions(trimmed, { signal: controller.signal });
         setOptions(results);
-      } catch (err) {
+      } catch {
         if (!controller.signal.aborted) setOptions([]);
       } finally {
         if (!controller.signal.aborted) setLoading(false);

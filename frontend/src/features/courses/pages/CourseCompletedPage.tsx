@@ -36,7 +36,7 @@ export function CourseCompletedPage() {
       course_name: course.title,
       lessons_total: course.lessonsCount ?? 0,
     });
-  }, [course?.id]);
+  }, [course, course?.id]);
 
   if (isLoading) return <PageLoader />;
 
@@ -55,38 +55,42 @@ export function CourseCompletedPage() {
         <Typography
           variant="h5"
           sx={{
-            color: "primary.contrastText",
+            color: 'primary.contrastText',
             fontWeight: 400,
-            mb: 0.5
-          }}>
+            mb: 0.5,
+          }}
+        >
           Congratulations
         </Typography>
         <Typography
           variant="body1"
           sx={{
-            color: "primary.contrastText",
+            color: 'primary.contrastText',
             opacity: 0.85,
-            mb: 1.5
-          }}>
+            mb: 1.5,
+          }}
+        >
           You've Completed
         </Typography>
         <Typography
           variant="h4"
           sx={{
-            color: "primary.contrastText",
+            color: 'primary.contrastText',
             fontWeight: 700,
-            mb: 1
-          }}>
+            mb: 1,
+          }}
+        >
           {course?.title ?? 'this course'}
         </Typography>
         {course && (
           <Typography
             variant="body1"
             sx={{
-              color: "primary.contrastText",
+              color: 'primary.contrastText',
               opacity: 0.85,
-              mb: 2
-            }}>
+              mb: 2,
+            }}
+          >
             {t('courses.completedInDuration', {
               duration: formatDurationMinutes(Number(course.totalDuration), t),
             })}
@@ -140,11 +144,12 @@ export function CourseCompletedPage() {
           <Box
             dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(course.description) }}
             sx={{
-              color: "text.secondary",
+              color: 'text.secondary',
               mb: 3,
               '& p': { mt: 0 },
-              '& p:last-child': { mb: 0 }
-            }} />
+              '& p:last-child': { mb: 0 },
+            }}
+          />
         )}
         {course && <CourseStats course={course} showLessons />}
 

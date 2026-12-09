@@ -66,7 +66,7 @@ export function LessonPlayerPage() {
       });
 
     return () => controller.abort();
-  }, [lesson?.storylineUrl]);
+  }, [lesson, lesson?.storylineUrl]);
 
   usePageMetadata(
     lesson
@@ -85,7 +85,7 @@ export function LessonPlayerPage() {
       course_id: lesson.courseId ?? undefined,
       course_name: lesson.courseTitle ?? undefined,
     });
-  }, [lesson?.id, storylineStatus]);
+  }, [lesson, lesson?.id, storylineStatus]);
 
   const onCompleted = useCallback(async () => {
     if (!lesson) return;
@@ -237,12 +237,13 @@ export function LessonPlayerPage() {
             to={`/courses/${lesson.courseId}`}
             underline="hover"
             sx={{
-              color: "text.secondary",
+              color: 'text.secondary',
               display: 'flex',
               alignItems: 'center',
               gap: 0.5,
-              flexShrink: 0
-            }}>
+              flexShrink: 0,
+            }}
+          >
             <ArrowBack fontSize="small" />
             <Typography variant="body2">{lesson.courseTitle ?? 'Back to Course'}</Typography>
           </Link>
@@ -251,10 +252,11 @@ export function LessonPlayerPage() {
           <Typography
             variant="body2"
             sx={{
-              color: "divider",
+              color: 'divider',
               userSelect: 'none',
-              flexShrink: 0
-            }}>
+              flexShrink: 0,
+            }}
+          >
             /
           </Typography>
         )}
@@ -263,8 +265,9 @@ export function LessonPlayerPage() {
           sx={{
             fontWeight: 600,
             wordBreak: 'break-word',
-            minWidth: 0
-          }}>
+            minWidth: 0,
+          }}
+        >
           {lesson.title}
         </Typography>
       </Box>
