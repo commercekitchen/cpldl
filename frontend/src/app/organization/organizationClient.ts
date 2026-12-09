@@ -1,7 +1,7 @@
 // src/app/organization/organizationClient.ts
-import { apiFetch } from "../api/apiFetch";
-import { resolveOrganizationFromSubdomain } from "./resolveOrganizationFromSubdomain";
-import type { Organization, OrganizationConfig } from "./types";
+import { apiFetch } from '../api/apiFetch';
+import { resolveOrganizationFromSubdomain } from './resolveOrganizationFromSubdomain';
+import type { Organization, OrganizationConfig } from './types';
 
 class OrganizationClient {
   private cache = new Map<string, OrganizationConfig>();
@@ -46,8 +46,8 @@ class OrganizationClient {
 
   private async fetchConfig(subdomain: string): Promise<OrganizationConfig> {
     const res = await apiFetch(`/api/v1/organizations/${encodeURIComponent(subdomain)}/config`, {
-      credentials: "include", // important if you use cookie-based auth
-      headers: { Accept: "application/json" },
+      credentials: 'include', // important if you use cookie-based auth
+      headers: { Accept: 'application/json' },
     });
 
     if (!res.ok) {

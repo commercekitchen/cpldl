@@ -233,7 +233,11 @@ export function CoursesPage() {
 
         <Box sx={{ flex: 1, minWidth: 0 }}>
           {sections.map((section) => (
-            <Box key={section.id} id={`category-${section.slug}`} sx={{ mb: 4, scrollMarginTop: 80 }}>
+            <Box
+              key={section.id}
+              id={`category-${section.slug}`}
+              sx={{ mb: 4, scrollMarginTop: 80 }}
+            >
               <Typography variant="h5" component="h2" sx={{ mb: 1 }}>
                 {section.name}
               </Typography>

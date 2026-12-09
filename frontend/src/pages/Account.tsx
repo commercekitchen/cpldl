@@ -21,7 +21,13 @@ import { useAuth } from '../auth/useAuth';
 
 type LanguageOption = { id: number; name: string };
 type ProfilePayload = {
-  profile: { firstName: string | null; lastName: string | null; zipCode: string | null; languageId: number | null; optOutOfRecommendations: boolean };
+  profile: {
+    firstName: string | null;
+    lastName: string | null;
+    zipCode: string | null;
+    languageId: number | null;
+    optOutOfRecommendations: boolean;
+  };
   languages: LanguageOption[];
 };
 type AccountPayload = {
@@ -179,8 +185,12 @@ export default function Account() {
         sx={{ p: 3, border: '1px solid', borderColor: 'divider', borderRadius: 2 }}
       >
         <Stack spacing={2}>
-          <Typography variant="h4" component="h1">Account</Typography>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="h4" component="h1">
+            Account
+          </Typography>
+          <Typography variant="body2" sx={{
+            color: "text.secondary"
+          }}>
             Manage your profile details below.
           </Typography>
 
@@ -197,8 +207,7 @@ export default function Account() {
                 </Alert>
               ) : user.adminAccess === 'reports' ? (
                 <Alert severity="info" sx={{ mt: 2 }}>
-                  You are signed in as a trainer.{' '}
-                  <Link href="/admin">Go to Trainer Dashboard</Link>
+                  You are signed in as a trainer. <Link href="/admin">Go to Trainer Dashboard</Link>
                 </Alert>
               ) : null}
             </Box>
@@ -206,11 +215,31 @@ export default function Account() {
             <Alert severity="warning">You are not currently signed in.</Alert>
           )}
 
-          {loadError ? <Alert severity="error" role="alert">{loadError}</Alert> : null}
-          {profileError ? <Alert severity="error" role="alert">{profileError}</Alert> : null}
-          {profileSuccess ? <Alert severity="success" role="status">{profileSuccess}</Alert> : null}
-          {accountError ? <Alert severity="error" role="alert">{accountError}</Alert> : null}
-          {accountSuccess ? <Alert severity="success" role="status">{accountSuccess}</Alert> : null}
+          {loadError ? (
+            <Alert severity="error" role="alert">
+              {loadError}
+            </Alert>
+          ) : null}
+          {profileError ? (
+            <Alert severity="error" role="alert">
+              {profileError}
+            </Alert>
+          ) : null}
+          {profileSuccess ? (
+            <Alert severity="success" role="status">
+              {profileSuccess}
+            </Alert>
+          ) : null}
+          {accountError ? (
+            <Alert severity="error" role="alert">
+              {accountError}
+            </Alert>
+          ) : null}
+          {accountSuccess ? (
+            <Alert severity="success" role="status">
+              {accountSuccess}
+            </Alert>
+          ) : null}
 
           {!loading ? (
             <Box component="form" onSubmit={onSubmitProfile}>

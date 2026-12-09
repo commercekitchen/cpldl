@@ -11,10 +11,7 @@ export type SearchResults = {
 
 const SEARCH_ENDPOINT = '/api/v1/search';
 
-async function fetchSearch(
-  query: string,
-  opts: { signal?: AbortSignal } = {},
-): Promise<unknown> {
+async function fetchSearch(query: string, opts: { signal?: AbortSignal } = {}): Promise<unknown> {
   if (!query.trim()) return { courses: [], lessons: [] };
   const url = new URL(SEARCH_ENDPOINT, window.location.origin);
   url.searchParams.set('q', query);

@@ -86,6 +86,9 @@ gem 'cocoon'
 # Freeze nokogiri version
 gem 'nokogiri', '~> 1.15.5'
 
+# json 3 rejects the quirks_mode option ActiveSupport 5.2 passes; remove when on Rails 6+
+gem 'json', '< 3'
+
 # Tools to make the site an OAuth Provider
 gem 'doorkeeper', '~> 5.8'
 
@@ -111,7 +114,7 @@ end
 
 group :development, :test do
   gem 'awesome_print'
-  gem 'bullet'
+  gem 'bullet', '~> 7.0' # 8.x drops Rails 5.2 support
   gem 'bundler-audit', require: false
   gem 'byebug'
   gem 'faker'
@@ -128,7 +131,6 @@ group :test do
   gem 'database_cleaner'
   gem 'factory_bot_rails', '~> 4.10.0'
   gem 'launchy'
-  gem 'mocha'
   gem 'rails-controller-testing'
   gem 'shoulda-matchers'
   gem 'simplecov', require: false

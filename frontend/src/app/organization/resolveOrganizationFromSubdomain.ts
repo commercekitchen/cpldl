@@ -1,16 +1,16 @@
-import type { Organization } from "./types";
+import type { Organization } from './types';
 
 export function resolveOrganizationFromSubdomain(hostname: string): Organization {
   const host = hostname.toLowerCase();
 
   if (
-    host === "www.digitallearn.org" ||
-    host === "digitallearn.org" ||
-    host === "www.staging.digitallearn.org" ||
-    host === "staging.digitallearn.org"
+    host === 'www.digitallearn.org' ||
+    host === 'digitallearn.org' ||
+    host === 'www.staging.digitallearn.org' ||
+    host === 'staging.digitallearn.org'
   ) {
     return {
-      subdomain: "www",
+      subdomain: 'www',
       hostname: host,
       isPublic: true,
       requiresAuthByDefault: false,
@@ -31,7 +31,7 @@ export function resolveOrganizationFromSubdomain(hostname: string): Organization
   const localStagingMatch = host.match(/^([a-z0-9-]+)\.staging\.lvh\.me(?::\d+)?$/);
 
   const subdomain =
-    stagingMatch?.[1] ?? localStagingMatch?.[1] ?? prodMatch?.[1] ?? localMatch?.[1] ?? "www";
+    stagingMatch?.[1] ?? localStagingMatch?.[1] ?? prodMatch?.[1] ?? localMatch?.[1] ?? 'www';
 
   return {
     subdomain,

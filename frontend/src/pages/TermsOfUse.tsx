@@ -11,7 +11,12 @@ export default function TermsOfUse() {
       <Typography variant="h4" component="h1" gutterBottom>
         DigitalLearn.org - Terms of Use
       </Typography>
-      <Typography variant="body2" color="text.secondary" sx={{ mb: 4 }}>
+      <Typography
+        variant="body2"
+        sx={{
+          color: "text.secondary",
+          mb: 4
+        }}>
         Effective date: June 1, 2026 | Replaces all prior versions
       </Typography>
 
@@ -40,13 +45,17 @@ export default function TermsOfUse() {
           <Typography
             variant="subtitle1"
             component="h3"
-            fontWeight="bold"
             gutterBottom
+            sx={{
+              fontWeight: "bold"
+            }}
           ></Typography>
         </Box>
 
         <Box sx={{ mt: 2 }}>
-          <Typography variant="subtitle1" component="h3" fontWeight="bold" gutterBottom>
+          <Typography variant="subtitle1" component="h3" gutterBottom sx={{
+            fontWeight: "bold"
+          }}>
             2.1 Platform Software — MIT License
           </Typography>
           <Typography variant="body1">
@@ -67,7 +76,9 @@ export default function TermsOfUse() {
         </Box>
 
         <Box sx={{ mt: 2 }}>
-          <Typography variant="subtitle1" component="h3" fontWeight="bold" gutterBottom>
+          <Typography variant="subtitle1" component="h3" gutterBottom sx={{
+            fontWeight: "bold"
+          }}>
             2.2 Course Content — CC BY-NC-SA 4.0
           </Typography>
           <Typography variant="body1" sx={{ mb: 1.5 }}>

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { apiFetch, invalidateCsrfCache } from '../app/api/apiFetch';
 import { AuthContext, type AuthContextValue, type AuthStatus, type User } from './authState';
 
@@ -26,7 +26,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [status, setStatus] = useState<AuthStatus>('loading');
   const [user, setUser] = useState<User | null>(null);
 
-  const refresh = async () => {
+  const refresh = useCallback(async () => {
     setStatus('loading');
     try {
       const me = await apiJson('/api/v1/me', { method: 'GET' });
@@ -36,9 +36,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setUser(null);
       setStatus('unauthenticated');
     }
-  };
+  }, []);
 
-  const login = async (email: string, password: string) => {
+  const login = useCallback(async (email: string, password: string) => {
     const session = (await apiJson('/api/v1/session', {
       method: 'POST',
       body: JSON.stringify({ email, password }),
@@ -46,9 +46,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     invalidateCsrfCache();
     await refresh();
     return session;
-  };
+  }, [refresh]);
 
-  const loginWithPhone = async (phone: string) => {
+  const loginWithPhone = useCallback(async (phone: string) => {
     const session = (await apiJson('/api/v1/session', {
       method: 'POST',
       body: JSON.stringify({ phone_number: { phone } }),
@@ -56,18 +56,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     invalidateCsrfCache();
     await refresh();
     return session;
-  };
+  }, [refresh]);
 
-  const logout = async () => {
+  const logout = useCallback(async () => {
     await apiJson('/api/v1/session', { method: 'DELETE' });
     invalidateCsrfCache();
     setUser(null);
     setStatus('unauthenticated');
-  };
+  }, []);
 
   const value = useMemo<AuthContextValue>(
     () => ({ status, user, refresh, login, loginWithPhone, logout }),
-    [status, user],
+    [status, user, refresh, login, loginWithPhone, logout],
   );
 
   useEffect(() => {

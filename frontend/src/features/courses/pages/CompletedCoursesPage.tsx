@@ -35,7 +35,11 @@ export function CompletedCoursesPage() {
 
   const handleDownloadCsv = () => {
     const rows = [
-      [t('courses.csvCourseColumn'), t('courses.csvCompletedColumn'), t('courses.csvTimeSpentColumn')],
+      [
+        t('courses.csvCourseColumn'),
+        t('courses.csvCompletedColumn'),
+        t('courses.csvTimeSpentColumn'),
+      ],
       ...courses.map((course) => [
         course.title,
         course.completedAt ? formatCompletedDate(course.completedAt, locale) : '',
@@ -83,7 +87,12 @@ export function CompletedCoursesPage() {
           {t('courses.completedCoursesPageTitle')}
         </Typography>
         {courses.length > 0 && (
-          <Button variant="outlined" size="small" startIcon={<Download />} onClick={handleDownloadCsv}>
+          <Button
+            variant="outlined"
+            size="small"
+            startIcon={<Download />}
+            onClick={handleDownloadCsv}
+          >
             {t('courses.downloadCsv')}
           </Button>
         )}
@@ -97,7 +106,9 @@ export function CompletedCoursesPage() {
           <CheckCircle color="primary" />
           <Box>
             <Typography variant="h6">{courses.length}</Typography>
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" sx={{
+              color: "text.secondary"
+            }}>
               {t('courses.totalCoursesCompleted')}
             </Typography>
           </Box>
@@ -109,7 +120,9 @@ export function CompletedCoursesPage() {
           <Schedule color="primary" />
           <Box>
             <Typography variant="h6">{formatDurationLong(totalDurationSeconds, t)}</Typography>
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" sx={{
+              color: "text.secondary"
+            }}>
               {t('courses.totalTimeSpent')}
             </Typography>
           </Box>
@@ -117,7 +130,9 @@ export function CompletedCoursesPage() {
       </Box>
 
       {courses.length === 0 ? (
-        <Typography variant="body1" color="text.secondary">
+        <Typography variant="body1" sx={{
+          color: "text.secondary"
+        }}>
           {t('courses.noCompletedCourses')}
         </Typography>
       ) : (

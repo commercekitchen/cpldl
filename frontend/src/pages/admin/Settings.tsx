@@ -260,9 +260,11 @@ function ColorField({
         disabled={disabled}
         size="small"
         sx={{ width: 160 }}
-        inputProps={{ maxLength: 7 }}
         error={!isValid}
         helperText={!isValid ? 'Must be a valid hex color (e.g. #FF0000)' : undefined}
+        slotProps={{
+          htmlInput: { maxLength: 7 },
+        }}
       />
     </Box>
   );
@@ -398,7 +400,12 @@ function GeneralSection({
 
   return (
     <Paper variant="outlined" sx={{ p: 3, maxWidth: 600 }}>
-      <Typography variant="subtitle1" fontWeight={600} sx={{ mb: 2 }}>
+      <Typography
+        variant="subtitle1"
+        sx={{
+          fontWeight: 600,
+          mb: 2
+        }}>
         {t('admin.settingsPage.headerLogo')}
       </Typography>
 
@@ -440,7 +447,12 @@ function GeneralSection({
 
       <Divider sx={{ mb: 3 }} />
 
-      <Typography variant="subtitle1" fontWeight={600} sx={{ mb: 2 }}>
+      <Typography
+        variant="subtitle1"
+        sx={{
+          fontWeight: 600,
+          mb: 2
+        }}>
         {t('admin.settingsPage.footerLogo')}
       </Typography>
 
@@ -498,7 +510,9 @@ function GeneralSection({
               disabled={uploadingFooterLogo || removingFooterLogo}
               onClick={() => void handleFooterLogoRemove()}
             >
-              {removingFooterLogo ? t('admin.settingsPage.removing') : t('admin.settingsPage.removeLogo')}
+              {removingFooterLogo
+                ? t('admin.settingsPage.removing')
+                : t('admin.settingsPage.removeLogo')}
             </Button>
           )}
         </Box>
@@ -531,7 +545,12 @@ function GeneralSection({
 
       <Divider sx={{ my: 3 }} />
 
-      <Typography variant="subtitle1" fontWeight={600} sx={{ mb: 2 }}>
+      <Typography
+        variant="subtitle1"
+        sx={{
+          fontWeight: 600,
+          mb: 2
+        }}>
         {t('admin.settingsPage.theme.title')}
       </Typography>
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -547,7 +566,9 @@ function GeneralSection({
           onChange={(v) => setForm((f) => ({ ...f, secondaryColor: v }))}
           disabled={saving}
         />
-        <Typography variant="caption" color="text.secondary">
+        <Typography variant="caption" sx={{
+          color: "text.secondary"
+        }}>
           {t('admin.settingsPage.theme.hint')}
         </Typography>
       </Box>
@@ -805,7 +826,12 @@ function SurveySection({
       {form.userSurveyEnabled && (
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
           <Divider />
-          <Typography variant="body2" color="text.secondary" fontWeight={500}>
+          <Typography
+            variant="body2"
+            sx={{
+              color: "text.secondary",
+              fontWeight: 500
+            }}>
             {t('admin.settingsPage.survey.surveyLinks')}
           </Typography>
           <TextField
@@ -825,7 +851,12 @@ function SurveySection({
             placeholder="https://"
           />
           <Divider />
-          <Typography variant="body2" color="text.secondary" fontWeight={500}>
+          <Typography
+            variant="body2"
+            sx={{
+              color: "text.secondary",
+              fontWeight: 500
+            }}>
             {t('admin.settingsPage.survey.buttonText')}
           </Typography>
           <TextField
@@ -861,7 +892,13 @@ const HOME_SUBHEADER_DEFAULT_EN = "Gain skills and confidence for today's digita
 
 function SectionLabel({ children }: { children: ReactNode }) {
   return (
-    <Typography variant="body2" color="text.secondary" fontWeight={500} sx={{ mb: 1 }}>
+    <Typography
+      variant="body2"
+      sx={{
+        color: "text.secondary",
+        fontWeight: 500,
+        mb: 1
+      }}>
       {children}
     </Typography>
   );
@@ -937,7 +974,12 @@ function CustomTextSection({
         </ToggleButtonGroup>
       </Box>
 
-      <Typography variant="subtitle1" fontWeight={600} sx={{ mb: 1 }}>
+      <Typography
+        variant="subtitle1"
+        sx={{
+          fontWeight: 600,
+          mb: 1
+        }}>
         Site Footer
       </Typography>
       <SectionLabel>Footer Message</SectionLabel>
@@ -960,14 +1002,21 @@ function CustomTextSection({
           fullWidth
           multiline
           minRows={2}
-          placeholder={form.customFooterMessageEn || 'Shown in the footer of every page for this organization.'}
+          placeholder={
+            form.customFooterMessageEn || 'Shown in the footer of every page for this organization.'
+          }
           helperText="Leave blank to use the English value."
         />
       )}
 
       <Divider sx={{ my: 3 }} />
 
-      <Typography variant="subtitle1" fontWeight={600} sx={{ mb: 3 }}>
+      <Typography
+        variant="subtitle1"
+        sx={{
+          fontWeight: 600,
+          mb: 3
+        }}>
         Home Page
       </Typography>
 
@@ -1207,7 +1256,9 @@ function BranchesSection({
                                 size="small"
                                 sx={{ width: 120 }}
                                 disabled={savingId === loc.id}
-                                inputProps={{ inputMode: 'numeric' }}
+                                slotProps={{
+                                  htmlInput: { inputMode: 'numeric' },
+                                }}
                               />
                             </TableCell>
                             <TableCell align="right" sx={{ whiteSpace: 'nowrap' }}>
@@ -1294,7 +1345,9 @@ function BranchesSection({
                 size="small"
                 sx={{ width: 130 }}
                 disabled={adding}
-                inputProps={{ inputMode: 'numeric' }}
+                slotProps={{
+                  htmlInput: { inputMode: 'numeric' },
+                }}
               />
               <Button
                 variant="contained"

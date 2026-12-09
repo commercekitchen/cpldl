@@ -188,9 +188,7 @@ export default function AdminPlaCatalog() {
   return (
     <Box>
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 2 }}>
-        <Typography variant="h4">
-          {t('admin.plaCatalog')}
-        </Typography>
+        <Typography variant="h4">{t('admin.plaCatalog')}</Typography>
         <Button
           variant="outlined"
           startIcon={<AddIcon />}

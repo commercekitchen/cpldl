@@ -66,7 +66,7 @@ export function LessonPlayerPage() {
       });
 
     return () => controller.abort();
-  }, [lesson?.storylineUrl]);
+  }, [lesson, lesson?.storylineUrl]);
 
   usePageMetadata(
     lesson
@@ -85,7 +85,7 @@ export function LessonPlayerPage() {
       course_id: lesson.courseId ?? undefined,
       course_name: lesson.courseTitle ?? undefined,
     });
-  }, [lesson?.id, storylineStatus]);
+  }, [lesson, lesson?.id, storylineStatus]);
 
   const onCompleted = useCallback(async () => {
     if (!lesson) return;
@@ -236,19 +236,38 @@ export function LessonPlayerPage() {
             component={RouterLink}
             to={`/courses/${lesson.courseId}`}
             underline="hover"
-            color="text.secondary"
-            sx={{ display: 'flex', alignItems: 'center', gap: 0.5, flexShrink: 0 }}
+            sx={{
+              color: 'text.secondary',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 0.5,
+              flexShrink: 0,
+            }}
           >
             <ArrowBack fontSize="small" />
             <Typography variant="body2">{lesson.courseTitle ?? 'Back to Course'}</Typography>
           </Link>
         )}
         {lesson.courseId && (
-          <Typography variant="body2" color="divider" sx={{ userSelect: 'none', flexShrink: 0 }}>
+          <Typography
+            variant="body2"
+            sx={{
+              color: 'divider',
+              userSelect: 'none',
+              flexShrink: 0,
+            }}
+          >
             /
           </Typography>
         )}
-        <Typography variant="body2" fontWeight={600} sx={{ wordBreak: 'break-word', minWidth: 0 }}>
+        <Typography
+          variant="body2"
+          sx={{
+            fontWeight: 600,
+            wordBreak: 'break-word',
+            minWidth: 0,
+          }}
+        >
           {lesson.title}
         </Typography>
       </Box>

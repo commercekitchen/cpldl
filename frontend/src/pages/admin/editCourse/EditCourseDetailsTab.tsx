@@ -62,14 +62,23 @@ type CategoryOption = { id: number; name: string };
 
 const categoryFilter = createFilterOptions<CategoryOption>();
 
-function initCategoryValue(course: CourseDetail, categories: CategoryOption[]): CategoryOption | null {
+function initCategoryValue(
+  course: CourseDetail,
+  categories: CategoryOption[],
+): CategoryOption | null {
   if (!course.categoryId) return null;
   return categories.find((c) => c.id === course.categoryId) ?? null;
 }
 
 function SectionHeader({ children }: { children: React.ReactNode }) {
   return (
-    <Typography variant="subtitle1" fontWeight={600} sx={{ mt: 3, mb: 1 }}>
+    <Typography
+      variant="subtitle1"
+      sx={{
+        fontWeight: 600,
+        mt: 3,
+        mb: 1
+      }}>
       {children}
     </Typography>
   );
@@ -107,7 +116,7 @@ function AttachmentSection({
         method: 'POST',
         body: formData,
       });
-      const data = await res.json() as CourseAttachment & { errors?: string[] };
+      const data = (await res.json()) as CourseAttachment & { errors?: string[] };
       if (!res.ok) {
         setError(data.errors?.join(', ') ?? t('admin.editCoursePage.attachments.uploadError'));
         return;
@@ -138,12 +147,26 @@ function AttachmentSection({
 
   return (
     <Box>
-      <Typography variant="body2" fontWeight={500} sx={{ mb: 0.5 }}>
+      <Typography
+        variant="body2"
+        sx={{
+          fontWeight: 500,
+          mb: 0.5
+        }}>
         {label}
       </Typography>
-      {error && <Alert severity="error" sx={{ mb: 1 }}>{error}</Alert>}
+      {error && (
+        <Alert severity="error" sx={{ mb: 1 }}>
+          {error}
+        </Alert>
+      )}
       {attachments.length === 0 ? (
-        <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+        <Typography
+          variant="body2"
+          sx={{
+            color: "text.secondary",
+            mb: 1
+          }}>
           {t('admin.editCoursePage.attachments.empty')}
         </Typography>
       ) : (
@@ -204,7 +227,13 @@ function AttachmentSection({
   );
 }
 
-export function EditCourseDetailsTab({ courseId, initialCourse, options, onSaved, onOptionsChanged }: Props) {
+export function EditCourseDetailsTab({
+  courseId,
+  initialCourse,
+  options,
+  onSaved,
+  onOptionsChanged,
+}: Props) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
 
@@ -212,7 +241,9 @@ export function EditCourseDetailsTab({ courseId, initialCourse, options, onSaved
   const [categoryValue, setCategoryValue] = useState<CategoryOption | string | null>(() =>
     initCategoryValue(initialCourse, options.categories),
   );
-  const [attachments, setAttachments] = useState<CourseAttachment[]>(initialCourse.attachments ?? []);
+  const [attachments, setAttachments] = useState<CourseAttachment[]>(
+    initialCourse.attachments ?? [],
+  );
   const [addingLink, setAddingLink] = useState(false);
   const [newLinkLabel, setNewLinkLabel] = useState('');
   const [newLinkUrl, setNewLinkUrl] = useState('');
@@ -244,10 +275,12 @@ export function EditCourseDetailsTab({ courseId, initialCourse, options, onSaved
 
   const handleRemoveLink = (index: number) => {
     setForm((prev) => {
-      const updated = prev.resourceLinks.map((rl, i) => {
-        if (i !== index) return rl;
-        return rl.id != null ? { ...rl, _destroy: true } : null;
-      }).filter(Boolean) as ResourceLink[];
+      const updated = prev.resourceLinks
+        .map((rl, i) => {
+          if (i !== index) return rl;
+          return rl.id != null ? { ...rl, _destroy: true } : null;
+        })
+        .filter(Boolean) as ResourceLink[];
       return { ...prev, resourceLinks: updated };
     });
   };
@@ -307,7 +340,11 @@ export function EditCourseDetailsTab({ courseId, initialCourse, options, onSaved
         body: JSON.stringify({ course: body }),
       });
 
-      const data = await res.json() as { course?: CourseDetail; options?: FormOptions; errors?: string[] };
+      const data = (await res.json()) as {
+        course?: CourseDetail;
+        options?: FormOptions;
+        errors?: string[];
+      };
 
       if (!res.ok) {
         setSaveErrors(data.errors ?? [t('admin.editCoursePage.saveError')]);
@@ -340,8 +377,7 @@ export function EditCourseDetailsTab({ courseId, initialCourse, options, onSaved
     }
   };
 
-  const dis = (importedDisabled: boolean) =>
-    saving || (initialCourse.imported && importedDisabled);
+  const dis = (importedDisabled: boolean) => saving || (initialCourse.imported && importedDisabled);
 
   const visibleLinks = form.resourceLinks.filter((rl) => !rl._destroy);
   const textCopies = attachments.filter((a) => a.docType === 'text-copy');
@@ -358,7 +394,9 @@ export function EditCourseDetailsTab({ courseId, initialCourse, options, onSaved
       {saveErrors.length > 0 && (
         <Alert severity="error" sx={{ mb: 2 }}>
           <ul style={{ margin: 0, paddingLeft: 20 }}>
-            {saveErrors.map((e, i) => <li key={i}>{e}</li>)}
+            {saveErrors.map((e, i) => (
+              <li key={i}>{e}</li>
+            ))}
           </ul>
         </Alert>
       )}
@@ -371,8 +409,10 @@ export function EditCourseDetailsTab({ courseId, initialCourse, options, onSaved
           value={form.title ?? ''}
           onChange={(e) => handleChange('title', e.target.value)}
           disabled={dis(true)}
-          inputProps={{ maxLength: 50 }}
           fullWidth
+          slotProps={{
+            htmlInput: { maxLength: 50 },
+          }}
         />
         <TextField
           label={t('admin.editCoursePage.fieldContributor')}
@@ -386,8 +426,10 @@ export function EditCourseDetailsTab({ courseId, initialCourse, options, onSaved
           value={form.summary ?? ''}
           onChange={(e) => handleChange('summary', e.target.value)}
           disabled={dis(true)}
-          inputProps={{ maxLength: 74 }}
           fullWidth
+          slotProps={{
+            htmlInput: { maxLength: 74 },
+          }}
         />
         <RichTextEditor
           label={t('admin.editCoursePage.fieldDescription')}
@@ -421,11 +463,21 @@ export function EditCourseDetailsTab({ courseId, initialCourse, options, onSaved
 
         {/* External Resource Links */}
         <Box>
-          <Typography variant="body2" fontWeight={500} sx={{ mb: 0.5 }}>
+          <Typography
+            variant="body2"
+            sx={{
+              fontWeight: 500,
+              mb: 0.5
+            }}>
             {t('admin.editCoursePage.resourceLinks.title')}
           </Typography>
           {visibleLinks.length === 0 ? (
-            <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+            <Typography
+              variant="body2"
+              sx={{
+                color: "text.secondary",
+                mb: 1
+              }}>
               {t('admin.editCoursePage.resourceLinks.empty')}
             </Typography>
           ) : (
@@ -467,16 +519,19 @@ export function EditCourseDetailsTab({ courseId, initialCourse, options, onSaved
               <Button size="small" variant="contained" onClick={handleAddLink}>
                 {t('admin.editCoursePage.resourceLinks.add')}
               </Button>
-              <Button size="small" onClick={() => { setAddingLink(false); setNewLinkLabel(''); setNewLinkUrl(''); }}>
+              <Button
+                size="small"
+                onClick={() => {
+                  setAddingLink(false);
+                  setNewLinkLabel('');
+                  setNewLinkUrl('');
+                }}
+              >
                 {t('admin.editCoursePage.resourceLinks.cancel')}
               </Button>
             </Box>
           ) : (
-            <Button
-              size="small"
-              startIcon={<AddIcon />}
-              onClick={() => setAddingLink(true)}
-            >
+            <Button size="small" startIcon={<AddIcon />} onClick={() => setAddingLink(true)}>
               {t('admin.editCoursePage.resourceLinks.addLink')}
             </Button>
           )}
@@ -505,7 +560,9 @@ export function EditCourseDetailsTab({ courseId, initialCourse, options, onSaved
             onChange={(e) => handleChange('languageId', e.target.value as number)}
           >
             {options.languages.map((l) => (
-              <MenuItem key={l.id} value={l.id}>{l.name}</MenuItem>
+              <MenuItem key={l.id} value={l.id}>
+                {l.name}
+              </MenuItem>
             ))}
           </Select>
         </FormControl>
@@ -518,7 +575,9 @@ export function EditCourseDetailsTab({ courseId, initialCourse, options, onSaved
             onChange={(e) => handleChange('format', e.target.value)}
           >
             {FORMAT_OPTIONS.map((o) => (
-              <MenuItem key={o.value} value={o.value}>{o.label}</MenuItem>
+              <MenuItem key={o.value} value={o.value}>
+                {o.label}
+              </MenuItem>
             ))}
           </Select>
         </FormControl>
@@ -531,7 +590,9 @@ export function EditCourseDetailsTab({ courseId, initialCourse, options, onSaved
             onChange={(e) => handleChange('level', e.target.value)}
           >
             {LEVEL_OPTIONS.map((l) => (
-              <MenuItem key={l} value={l}>{l}</MenuItem>
+              <MenuItem key={l} value={l}>
+                {l}
+              </MenuItem>
             ))}
           </Select>
         </FormControl>
@@ -607,7 +668,9 @@ export function EditCourseDetailsTab({ courseId, initialCourse, options, onSaved
             onChange={(e) => handleChange('accessLevel', e.target.value)}
           >
             {ACCESS_LEVEL_OPTIONS.map((o) => (
-              <MenuItem key={o.value} value={o.value}>{o.label}</MenuItem>
+              <MenuItem key={o.value} value={o.value}>
+                {o.label}
+              </MenuItem>
             ))}
           </Select>
         </FormControl>
@@ -620,7 +683,9 @@ export function EditCourseDetailsTab({ courseId, initialCourse, options, onSaved
             onChange={(e) => handleChange('pubStatus', e.target.value)}
           >
             {PUB_STATUS_OPTIONS.map((o) => (
-              <MenuItem key={o.value} value={o.value}>{o.label}</MenuItem>
+              <MenuItem key={o.value} value={o.value}>
+                {o.label}
+              </MenuItem>
             ))}
           </Select>
         </FormControl>
@@ -656,18 +721,22 @@ export function EditCourseDetailsTab({ courseId, initialCourse, options, onSaved
           value={form.seoPageTitle ?? ''}
           onChange={(e) => handleChange('seoPageTitle', e.target.value)}
           disabled={dis(true)}
-          inputProps={{ maxLength: 90 }}
           fullWidth
+          slotProps={{
+            htmlInput: { maxLength: 90 },
+          }}
         />
         <TextField
           label={t('admin.editCoursePage.fieldMetaDesc')}
           value={form.metaDesc ?? ''}
           onChange={(e) => handleChange('metaDesc', e.target.value)}
           disabled={dis(true)}
-          inputProps={{ maxLength: 156 }}
           multiline
           minRows={2}
           fullWidth
+          slotProps={{
+            htmlInput: { maxLength: 156 },
+          }}
         />
       </Box>
 

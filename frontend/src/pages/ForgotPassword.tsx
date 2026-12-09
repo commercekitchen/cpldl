@@ -45,8 +45,7 @@ export default function ForgotPassword() {
           border: '1px solid',
           borderColor: 'divider',
           borderRadius: 3,
-          background:
-            'linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(249,250,251,1) 100%)',
+          background: 'linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(249,250,251,1) 100%)',
         }}
       >
         <Stack spacing={2.5}>
@@ -54,16 +53,27 @@ export default function ForgotPassword() {
             <Typography variant="h4" component="h1" sx={{ mb: 0.75 }}>
               {t('auth.forgotPasswordTitle')}
             </Typography>
-            <Typography variant="body2" color="text.secondary">
+            <Typography
+              variant="body2"
+              sx={{
+                color: 'text.secondary',
+              }}
+            >
               {t('auth.forgotPasswordSubtitle')}
             </Typography>
           </Box>
 
           {submitted ? (
-            <Alert severity="success" role="status">{t('auth.resetEmailSent')}</Alert>
+            <Alert severity="success" role="status">
+              {t('auth.resetEmailSent')}
+            </Alert>
           ) : (
             <>
-              {error ? <Alert severity="error" role="alert">{error}</Alert> : null}
+              {error ? (
+                <Alert severity="error" role="alert">
+                  {error}
+                </Alert>
+              ) : null}
 
               <Box component="form" onSubmit={onSubmit}>
                 <Stack spacing={2}>
@@ -92,8 +102,20 @@ export default function ForgotPassword() {
             </>
           )}
 
-          <Typography variant="body2" color="text.secondary">
-            <Button component={Link} to="/login" size="small" variant="text" sx={{ p: 0, minWidth: 0 }}>
+          <Typography
+            variant="body2"
+            sx={{
+              color: 'text.secondary',
+            }}
+          >
+            <Button
+              component={Link}
+              nativeButton={false}
+              to="/login"
+              size="small"
+              variant="text"
+              sx={{ p: 0, minWidth: 0 }}
+            >
               {t('auth.backToLogin')}
             </Button>
           </Typography>

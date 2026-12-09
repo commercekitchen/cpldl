@@ -23,14 +23,18 @@ export function CourseStats({ course, showLessons = false, color = 'text.seconda
       : t('courses.lessonsTbd');
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 2, flexWrap: 'wrap' }}>
+    <Box
+      sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 2, flexWrap: 'wrap' }}
+    >
       <Box
         role="group"
         aria-label={`${t('courses.durationLabel')}: ${durationLabel}`}
         sx={{ display: 'flex', alignItems: 'center', gap: 1 }}
       >
         <Schedule sx={{ color }} aria-hidden="true" />
-        <Typography variant="body2" color={color} aria-hidden="true">{durationLabel}</Typography>
+        <Typography variant="body2" color={color} aria-hidden="true">
+          {durationLabel}
+        </Typography>
       </Box>
       <Box
         role="group"
@@ -38,7 +42,9 @@ export function CourseStats({ course, showLessons = false, color = 'text.seconda
         sx={{ display: 'flex', alignItems: 'center', gap: 1 }}
       >
         <Speed sx={{ color }} aria-hidden="true" />
-        <Typography variant="body2" color={color} aria-hidden="true">{levelLabel}</Typography>
+        <Typography variant="body2" color={color} aria-hidden="true">
+          {levelLabel}
+        </Typography>
       </Box>
       {showLessons && (
         <Box
@@ -47,7 +53,9 @@ export function CourseStats({ course, showLessons = false, color = 'text.seconda
           sx={{ display: 'flex', alignItems: 'center', gap: 1 }}
         >
           <PlayLesson sx={{ color }} aria-hidden="true" />
-          <Typography variant="body2" color={color} aria-hidden="true">{lessonsLabel}</Typography>
+          <Typography variant="body2" color={color} aria-hidden="true">
+            {lessonsLabel}
+          </Typography>
         </Box>
       )}
     </Box>

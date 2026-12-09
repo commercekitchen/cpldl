@@ -25,7 +25,6 @@ import { pushGaEvent } from '../../../app/analytics';
 import { useLessonsListQuery } from '../../lessons/queries/useLessonsListQuery';
 import { useGuestProgress } from '../../progress/useGuestProgress';
 
-
 function buildCourseTitle(course: Course) {
   return course.seoPageTitle?.trim() || course.title.trim() || 'Course';
 }
@@ -76,7 +75,7 @@ export function CoursePage() {
         lessons_total: course.lessonsCount ?? 0,
       });
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [course?.id, course?.completed]);
 
   if (isLoading) return <PageLoader />;
@@ -90,7 +89,8 @@ export function CoursePage() {
   const previewImageUrl = previewImageForRecord(course.id);
   const lessonsCount = course.lessonsCount;
   const lessonsCompletedCount = isGuest
-    ? (courseLessons?.filter((l) => isGuestLessonCompleted(l.id)).length ?? course.lessonsCompletedCount)
+    ? (courseLessons?.filter((l) => isGuestLessonCompleted(l.id)).length ??
+      course.lessonsCompletedCount)
     : course.lessonsCompletedCount;
   const completed = isGuest
     ? typeof lessonsCount === 'number' && lessonsCount > 0 && lessonsCompletedCount === lessonsCount
@@ -144,12 +144,16 @@ export function CoursePage() {
         />
         <Box sx={{ flex: 1, minWidth: 0 }}>
           <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 1.5, mb: 1 }}>
-            <Typography variant="h4" component="h1">{course.title}</Typography>
+            <Typography variant="h4" component="h1">
+              {course.title}
+            </Typography>
             {completed ? (
               <CourseCompletedBadge />
             ) : (
               titleBadge && (
-                <Typography component="span" variant="body2" color="text.secondary">
+                <Typography component="span" variant="body2" sx={{
+                  color: "text.secondary"
+                }}>
                   {titleBadge}
                 </Typography>
               )
@@ -162,7 +166,12 @@ export function CoursePage() {
           )}
           {course.categoryName && <CourseCategoryPill label={course.categoryName.trim()} />}
           {course.contributor?.trim() && (
-            <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+            <Typography
+              variant="body2"
+              sx={{
+                color: "text.secondary",
+                mb: 2
+              }}>
               {t('courses.contributedBy', { contributor: course.contributor.trim() })}
             </Typography>
           )}
@@ -172,10 +181,13 @@ export function CoursePage() {
 
       {course.description && (
         <Box
-          color="text.secondary"
-          sx={{ mt: 2, '& p': { mt: 0 }, '& p:last-child': { mb: 0 } }}
           dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(course.description) }}
-        />
+          sx={{
+            color: "text.secondary",
+            mt: 2,
+            '& p': { mt: 0 },
+            '& p:last-child': { mb: 0 }
+          }} />
       )}
 
       <LessonListContainer title="Lessons" params={{ courseId: course.id }} />

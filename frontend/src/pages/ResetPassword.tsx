@@ -33,7 +33,14 @@ export default function ResetPassword() {
       <Container maxWidth="sm" sx={{ py: { xs: 4, sm: 6 } }}>
         <Alert severity="error" role="alert">
           {t('auth.invalidResetToken')}{' '}
-          <Button component={Link} to="/forgot-password" size="small" variant="text" sx={{ p: 0, minWidth: 0 }}>
+          <Button
+            component={Link}
+            nativeButton={false}
+            to="/forgot-password"
+            size="small"
+            variant="text"
+            sx={{ p: 0, minWidth: 0 }}
+          >
             {t('auth.forgotPassword')}
           </Button>
         </Alert>
@@ -83,8 +90,7 @@ export default function ResetPassword() {
           border: '1px solid',
           borderColor: 'divider',
           borderRadius: 3,
-          background:
-            'linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(249,250,251,1) 100%)',
+          background: 'linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(249,250,251,1) 100%)',
         }}
       >
         <Stack spacing={2.5}>
@@ -92,12 +98,21 @@ export default function ResetPassword() {
             <Typography variant="h4" component="h1" sx={{ mb: 0.75 }}>
               {t('auth.resetPasswordTitle')}
             </Typography>
-            <Typography variant="body2" color="text.secondary">
+            <Typography
+              variant="body2"
+              sx={{
+                color: 'text.secondary',
+              }}
+            >
               {t('auth.resetPasswordSubtitle')}
             </Typography>
           </Box>
 
-          {error ? <Alert severity="error" role="alert">{error}</Alert> : null}
+          {error ? (
+            <Alert severity="error" role="alert">
+              {error}
+            </Alert>
+          ) : null}
 
           <Box component="form" onSubmit={onSubmit}>
             <Stack spacing={2}>
@@ -136,8 +151,20 @@ export default function ResetPassword() {
             </Stack>
           </Box>
 
-          <Typography variant="body2" color="text.secondary">
-            <Button component={Link} to="/login" size="small" variant="text" sx={{ p: 0, minWidth: 0 }}>
+          <Typography
+            variant="body2"
+            sx={{
+              color: 'text.secondary',
+            }}
+          >
+            <Button
+              component={Link}
+              nativeButton={false}
+              to="/login"
+              size="small"
+              variant="text"
+              sx={{ p: 0, minWidth: 0 }}
+            >
               {t('auth.backToLogin')}
             </Button>
           </Typography>

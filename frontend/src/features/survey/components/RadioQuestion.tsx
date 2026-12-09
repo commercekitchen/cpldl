@@ -18,10 +18,7 @@ export function RadioQuestion({ question, questionNumber, value, onChange }: Pro
       <FormLabel component="legend" sx={{ mb: 1, fontWeight: 600, color: 'text.primary' }}>
         {questionNumber}. {question.text}
       </FormLabel>
-      <RadioGroup
-        value={value}
-        onChange={(e) => onChange(question.key, e.target.value)}
-      >
+      <RadioGroup value={value} onChange={(e) => onChange(question.key, e.target.value)}>
         {question.options.map((option) => (
           <FormControlLabel
             key={option.value}

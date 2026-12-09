@@ -105,7 +105,9 @@ export function AdminLayout() {
                   sx={{ height: { xs: 38, md: 48 }, width: 'auto' }}
                 />
               ) : (
-                <Typography variant="h6" color="text.primary">
+                <Typography variant="h6" sx={{
+                  color: "text.primary"
+                }}>
                   {orgConfig.displayName}
                 </Typography>
               )}
@@ -114,9 +116,12 @@ export function AdminLayout() {
 
           <Typography
             variant="h6"
-            fontWeight={600}
-            sx={{ position: 'absolute', left: '50%', transform: 'translateX(-50%)' }}
-          >
+            sx={{
+              fontWeight: 600,
+              position: 'absolute',
+              left: '50%',
+              transform: 'translateX(-50%)'
+            }}>
             {t(isAdmin ? 'nav.adminDashboard' : 'nav.trainerDashboard')}
           </Typography>
 

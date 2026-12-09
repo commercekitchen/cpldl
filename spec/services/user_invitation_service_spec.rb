@@ -5,7 +5,7 @@ require 'rails_helper'
 describe UserInvitationService do
   let(:organization) { FactoryBot.create(:organization) }
   let(:inviter) { FactoryBot.create(:user) }
-  let(:email) { Faker::Internet.free_email }
+  let(:email) { Faker::Internet.email }
 
   it 'creates a user with the user role by default' do
     expect do

@@ -3,7 +3,7 @@ import Typography from '@mui/material/Typography';
 import DOMPurify from 'dompurify';
 
 const DEFAULT_HEADER = 'Digital Literacy Hub';
-const DEFAULT_SUBHEADER = 'Gain skills and confidence for today\'s digital world.';
+const DEFAULT_SUBHEADER = "Gain skills and confidence for today's digital world.";
 
 type Props = {
   header?: string;

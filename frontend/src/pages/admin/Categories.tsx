@@ -97,10 +97,14 @@ function SortableCategoryRow({
       </Tooltip>
 
       <Box sx={{ flex: 1, minWidth: 0 }}>
-        <Typography variant="body2" fontWeight={500}>
+        <Typography variant="body2" sx={{
+          fontWeight: 500
+        }}>
           {category.name}
         </Typography>
-        <Typography variant="caption" color="text.secondary">
+        <Typography variant="caption" sx={{
+          color: "text.secondary"
+        }}>
           {t('admin.categoriesPage.courseCount', { count: category.courseCount })}
         </Typography>
       </Box>
@@ -168,7 +172,9 @@ function InlineRenameRow({
           if (e.key === 'Escape') onCancel();
         }}
         sx={{ flex: 1 }}
-        inputProps={{ maxLength: 100 }}
+        slotProps={{
+          htmlInput: { maxLength: 100 },
+        }}
       />
       <Tooltip title={t('admin.categoriesPage.save')}>
         <span>
@@ -340,7 +346,9 @@ export default function AdminCategories() {
       <Paper variant="outlined" sx={{ mb: 3, maxWidth: 600 }}>
         {categories.length === 0 ? (
           <Box sx={{ p: 3, textAlign: 'center' }}>
-            <Typography color="text.secondary">{t('admin.categoriesPage.empty')}</Typography>
+            <Typography sx={{
+              color: "text.secondary"
+            }}>{t('admin.categoriesPage.empty')}</Typography>
           </Box>
         ) : (
           <DndContext
@@ -393,8 +401,10 @@ export default function AdminCategories() {
             onKeyDown={(e) => {
               if (e.key === 'Enter') void handleAdd();
             }}
-            inputProps={{ maxLength: 100 }}
             sx={{ flex: 1 }}
+            slotProps={{
+              htmlInput: { maxLength: 100 },
+            }}
           />
           <Button
             variant="contained"

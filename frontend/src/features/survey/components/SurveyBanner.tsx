@@ -47,7 +47,12 @@ export function SurveyBanner() {
       <Typography variant="h4" component="p" sx={{ fontWeight: 700 }}>
         {t('survey.banner.heading')}
       </Typography>
-      <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 560 }}>
+      <Typography
+        variant="body1"
+        sx={{
+          color: "text.secondary",
+          maxWidth: 560
+        }}>
         {t('survey.banner.description')}
       </Typography>
       <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap', justifyContent: 'center' }}>

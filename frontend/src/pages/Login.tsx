@@ -95,7 +95,12 @@ export default function Login() {
             <Typography variant="h4" component="h1" sx={{ mb: 0.75 }}>
               {usePhoneLogin ? t('auth.continueWithPhone') : t('auth.login')}
             </Typography>
-            <Typography variant="body2" color="text.secondary">
+            <Typography
+              variant="body2"
+              sx={{
+                color: 'text.secondary',
+              }}
+            >
               {usePhoneLogin ? t('auth.continueWithPhoneSubtitle') : t('auth.loginSubtitle')}
             </Typography>
           </Box>
@@ -150,13 +155,24 @@ export default function Login() {
                 disabled={submitting}
                 fullWidth
               >
-                {submitting ? t('auth.signingIn') : usePhoneLogin ? t('auth.continue') : t('auth.signIn')}
+                {submitting
+                  ? t('auth.signingIn')
+                  : usePhoneLogin
+                    ? t('auth.continue')
+                    : t('auth.signIn')}
               </Button>
 
               {!usePhoneLogin ? (
-                <Typography variant="body2" color="text.secondary" sx={{ textAlign: 'right' }}>
+                <Typography
+                  variant="body2"
+                  sx={{
+                    color: 'text.secondary',
+                    textAlign: 'right',
+                  }}
+                >
                   <Button
                     component={Link}
+                    nativeButton={false}
                     to="/forgot-password"
                     size="small"
                     variant="text"
@@ -173,10 +189,16 @@ export default function Login() {
             <Typography
               component="div"
               variant="body2"
-              color="text.secondary"
-              sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}
+              sx={{
+                color: 'text.secondary',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 0.75,
+              }}
             >
-              <Box component="span">{usePhoneLogin ? t('auth.organizationAdmin') : t('auth.notAnAdmin')}</Box>
+              <Box component="span">
+                {usePhoneLogin ? t('auth.organizationAdmin') : t('auth.notAnAdmin')}
+              </Box>
               <Button
                 size="small"
                 variant="text"
@@ -195,12 +217,17 @@ export default function Login() {
             <Typography
               component="div"
               variant="body2"
-              color="text.secondary"
-              sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}
+              sx={{
+                color: 'text.secondary',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 0.75,
+              }}
             >
               <Box component="span">{t('auth.noAccount')}</Box>
               <Button
                 component={Link}
+                nativeButton={false}
                 to="/signup"
                 size="small"
                 variant="text"
