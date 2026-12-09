@@ -80,6 +80,7 @@ export function LessonCard({
                   lesson_id: lesson.id,
                   lesson_name: lesson.title,
                   course_id: lesson.courseId,
+                  course_name: lesson.courseTitle,
                 });
                 onPlayLesson(lesson);
               }}
