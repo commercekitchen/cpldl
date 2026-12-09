@@ -83,6 +83,7 @@ export function LessonPlayerPage() {
       lesson_id: lesson.id,
       lesson_name: lesson.title,
       course_id: lesson.courseId ?? undefined,
+      course_name: lesson.courseTitle ?? undefined,
     });
   }, [lesson?.id, storylineStatus]);
 
@@ -100,6 +101,7 @@ export function LessonPlayerPage() {
         lesson_id: lesson.id,
         lesson_name: lesson.title,
         course_id: lesson.courseId ?? undefined,
+        course_name: lesson.courseTitle ?? undefined,
       });
 
       if (status === 'unauthenticated') {

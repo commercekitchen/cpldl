@@ -194,6 +194,8 @@ export function CoursePage() {
                     fileName={item.fileName}
                     url={item.url}
                     contentType={item.contentType}
+                    courseId={course.id}
+                    courseName={course.title}
                   />
                 ))}
               </Box>
@@ -211,6 +213,8 @@ export function CoursePage() {
                     fileName={item.fileName}
                     url={item.url}
                     contentType={item.contentType}
+                    courseId={course.id}
+                    courseName={course.title}
                   />
                 ))}
               </Box>
