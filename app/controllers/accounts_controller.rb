@@ -15,7 +15,7 @@ class AccountsController < ApplicationController
     respond_to do |format|
       if @user.errors.any?
         format.html { render :show }
-        format.json { render json: @user.errors, status: :unprocessable_entity }
+        format.json { render json: @user.errors, status: :unprocessable_content }
       else
         format.html { redirect_to account_path, notice: 'Account was successfully updated.' }
         format.json { render :show, status: :ok, location: @user }

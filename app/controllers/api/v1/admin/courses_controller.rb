@@ -36,7 +36,7 @@ module Api
             course.reload
             render status: :created, json: { course: course_detail_payload(course), options: form_options }
           else
-            render status: :unprocessable_entity, json: { errors: course.errors.full_messages }
+            render status: :unprocessable_content, json: { errors: course.errors.full_messages }
           end
         end
 
@@ -53,7 +53,7 @@ module Api
 
           render json: { course: course_detail_payload(course.reload), options: form_options }
         rescue ActiveRecord::RecordInvalid => e
-          render status: :unprocessable_entity, json: { errors: e.record.errors.full_messages }
+          render status: :unprocessable_content, json: { errors: e.record.errors.full_messages }
         end
 
         def pub_status
@@ -61,7 +61,7 @@ module Api
           authorize course, :update?
 
           unless Course.pub_status_options.map(&:last).include?(params[:pub_status])
-            render status: :unprocessable_entity, json: { message: 'Invalid publication status.' }
+            render status: :unprocessable_content, json: { message: 'Invalid publication status.' }
             return
           end
 

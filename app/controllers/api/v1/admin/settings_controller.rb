@@ -19,7 +19,7 @@ module Api
           org_attrs.merge!(analytics_params.to_h) if params[:analytics].present?
 
           if org_attrs.present? && !current_organization.update(org_attrs)
-            render status: :unprocessable_entity, json: { errors: current_organization.errors.full_messages }
+            render status: :unprocessable_content, json: { errors: current_organization.errors.full_messages }
             return
           end
 
@@ -34,7 +34,7 @@ module Api
         def footer_logo
           file = params[:footer_logo_file]
           unless file
-            render status: :unprocessable_entity, json: { errors: ['No file provided'] }
+            render status: :unprocessable_content, json: { errors: ['No file provided'] }
             return
           end
 
@@ -42,14 +42,14 @@ module Api
           if current_organization.save
             render json: { footerLogoUrl: footer_logo_url }
           else
-            render status: :unprocessable_entity, json: { errors: current_organization.errors.full_messages }
+            render status: :unprocessable_content, json: { errors: current_organization.errors.full_messages }
           end
         end
 
         def header_logo
           file = params[:header_logo_file]
           unless file
-            render status: :unprocessable_entity, json: { errors: ['No file provided'] }
+            render status: :unprocessable_content, json: { errors: ['No file provided'] }
             return
           end
 
@@ -57,7 +57,7 @@ module Api
           if current_organization.save
             render json: { logoUrl: logo_url }
           else
-            render status: :unprocessable_entity, json: { errors: current_organization.errors.full_messages }
+            render status: :unprocessable_content, json: { errors: current_organization.errors.full_messages }
           end
         end
 

@@ -11,7 +11,7 @@ module Api
           if link.save
             render json: link_payload(link), status: :created
           else
-            render status: :unprocessable_entity, json: { errors: link.errors.full_messages }
+            render status: :unprocessable_content, json: { errors: link.errors.full_messages }
           end
         end
 

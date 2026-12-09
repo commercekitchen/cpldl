@@ -34,12 +34,12 @@ module Api
 
           new_role = params[:role].to_s.downcase
           unless ALLOWED_ROLES.include?(new_role)
-            render status: :unprocessable_entity, json: { message: 'Invalid role.' }
+            render status: :unprocessable_content, json: { message: 'Invalid role.' }
             return
           end
 
           if STAFF_ROLES.include?(new_role) && user.email.blank?
-            render status: :unprocessable_entity,
+            render status: :unprocessable_content,
                    json: { errors: ["An email address is required before assigning the #{new_role} role."] }
             return
           end
@@ -54,7 +54,7 @@ module Api
           if saved
             render json: { role: primary_role(user) }
           else
-            render status: :unprocessable_entity, json: { errors: user.errors.full_messages }
+            render status: :unprocessable_content, json: { errors: user.errors.full_messages }
           end
         end
 
@@ -63,17 +63,17 @@ module Api
           role  = params[:role].to_s.downcase
 
           if email.blank?
-            render status: :unprocessable_entity, json: { message: 'Email is required.' }
+            render status: :unprocessable_content, json: { message: 'Email is required.' }
             return
           end
 
           unless ALLOWED_ROLES.include?(role)
-            render status: :unprocessable_entity, json: { message: 'Invalid role.' }
+            render status: :unprocessable_content, json: { message: 'Invalid role.' }
             return
           end
 
           if current_organization.users.exists?(email: email)
-            render status: :unprocessable_entity, json: { message: 'A user with that email already exists.' }
+            render status: :unprocessable_content, json: { message: 'A user with that email already exists.' }
             return
           end
 
@@ -86,7 +86,7 @@ module Api
 
           render json: { message: 'Invitation sent.' }
         rescue StandardError => e
-          render status: :unprocessable_entity, json: { message: e.message }
+          render status: :unprocessable_content, json: { message: e.message }
         end
 
         def export

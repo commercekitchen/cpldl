@@ -32,7 +32,7 @@ module Api
           update_locale(profile) if previous_language_id != profile.language_id
           render json: profile_payload(profile), status: :ok
         else
-          render status: :unprocessable_entity, json: { errors: profile.errors.full_messages }
+          render status: :unprocessable_content, json: { errors: profile.errors.full_messages }
         end
       end
 

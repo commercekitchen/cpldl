@@ -25,7 +25,7 @@ module Api
           end
 
           unless user.valid?
-            render status: :unprocessable_entity, json: { message: user.errors.full_messages.join(', ') }
+            render status: :unprocessable_content, json: { message: user.errors.full_messages.join(', ') }
             return
           end
 

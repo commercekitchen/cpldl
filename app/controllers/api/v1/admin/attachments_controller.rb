@@ -14,7 +14,7 @@ module Api
           if attachment.save
             render json: attachment_payload(attachment), status: :created
           else
-            render status: :unprocessable_entity, json: { errors: attachment.errors.full_messages }
+            render status: :unprocessable_content, json: { errors: attachment.errors.full_messages }
           end
         end
 

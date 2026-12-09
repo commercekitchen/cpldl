@@ -32,7 +32,7 @@ module Api
           if cms_page.save
             render status: :created, json: { cms_page: page_detail_payload(cms_page) }
           else
-            render status: :unprocessable_entity, json: { errors: cms_page.errors.full_messages }
+            render status: :unprocessable_content, json: { errors: cms_page.errors.full_messages }
           end
         end
 
@@ -50,7 +50,7 @@ module Api
           if cms_page.save
             render json: { cms_page: page_detail_payload(cms_page.reload) }
           else
-            render status: :unprocessable_entity, json: { errors: cms_page.errors.full_messages }
+            render status: :unprocessable_content, json: { errors: cms_page.errors.full_messages }
           end
         end
 

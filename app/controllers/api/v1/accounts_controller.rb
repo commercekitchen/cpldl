@@ -18,7 +18,7 @@ module Api
         update_user(account_params)
 
         if current_user.errors.any?
-          render status: :unprocessable_entity, json: { errors: current_user.errors.full_messages }
+          render status: :unprocessable_content, json: { errors: current_user.errors.full_messages }
         else
           render json: account_payload, status: :ok
         end

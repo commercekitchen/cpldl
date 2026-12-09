@@ -17,7 +17,7 @@ module Api
       # service, and persists quiz responses if the user hasn't answered before.
       def create
         unless current_user.profile.present? && current_user.profile.valid?
-          return render status: :unprocessable_entity, json: {
+          return render status: :unprocessable_content, json: {
             error: 'invalid_profile',
             message: 'You must complete your profile before submitting the survey.'
           }

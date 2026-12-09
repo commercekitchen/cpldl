@@ -61,7 +61,7 @@ module Api
       end
 
       def invalid_authenticity_token
-        render status: :unprocessable_entity, json: { message: 'Invalid CSRF token.' }
+        render status: :unprocessable_content, json: { message: 'Invalid CSRF token.' }
       end
     end
   end

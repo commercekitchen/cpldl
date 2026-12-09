@@ -47,7 +47,7 @@ module Admin
       if cms_page.save
         render status: :ok, json: cms_page.pub_status.to_s
       else
-        render status: :unprocessable_entity, json: 'post failed to update'
+        render status: :unprocessable_content, json: 'post failed to update'
       end
     end
 

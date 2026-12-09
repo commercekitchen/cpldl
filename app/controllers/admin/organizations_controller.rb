@@ -13,7 +13,7 @@ module Admin
       if @organization.update(organization_params)
         render json: { organization: @organization }, status: :ok
       else
-        render json: { errors: @organization.errors }, status: :unprocessable_entity
+        render json: { errors: @organization.errors }, status: :unprocessable_content
       end
     rescue Pundit::NotAuthorizedError
       flash.now[:error] = 'You do not have access to this subdomain'

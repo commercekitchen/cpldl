@@ -48,7 +48,7 @@ RSpec.describe 'Api::V1::Admin::Users', type: :request do
         it "requires an email before assigning the #{role} role" do
           patch "/api/v1/admin/users/#{phone_user.id}/update_role", params: { role: role }
 
-          expect(response).to have_http_status(:unprocessable_entity)
+          expect(response).to have_http_status(:unprocessable_content)
           expect(json['errors']).to eq(["An email address is required before assigning the #{role} role."])
           expect(phone_user.reload.trainer?).to be false
           expect(phone_user.admin?).to be false
@@ -72,7 +72,7 @@ RSpec.describe 'Api::V1::Admin::Users', type: :request do
         # Demoting an email-only trainer makes them a phone number user without a phone number
         patch "/api/v1/admin/users/#{trainer.id}/update_role", params: { role: 'user' }
 
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(trainer.reload.trainer?).to be true
       end
     end

@@ -40,7 +40,7 @@ module Api
 
           render json: { importedCourseId: new_course.id, importedPubStatus: new_course.pub_status }
         rescue CourseImportService::ImportError => e
-          render status: :unprocessable_entity, json: { message: e.message }
+          render status: :unprocessable_content, json: { message: e.message }
         end
 
         private

@@ -14,7 +14,7 @@ module Api
         user = User.new(registration_params.merge(organization_id: current_organization.id))
 
         unless user.save
-          render status: :unprocessable_entity, json: { message: user.errors.full_messages.join(', ') }
+          render status: :unprocessable_content, json: { message: user.errors.full_messages.join(', ') }
           return
         end
 

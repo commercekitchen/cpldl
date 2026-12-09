@@ -25,7 +25,7 @@ module Api
           if category.save
             render status: :created, json: { category: category_payload(category) }
           else
-            render status: :unprocessable_entity, json: { errors: category.errors.full_messages }
+            render status: :unprocessable_content, json: { errors: category.errors.full_messages }
           end
         end
 
@@ -35,7 +35,7 @@ module Api
           if category.update(category_params)
             render json: { category: category_payload(category) }
           else
-            render status: :unprocessable_entity, json: { errors: category.errors.full_messages }
+            render status: :unprocessable_content, json: { errors: category.errors.full_messages }
           end
         end
 

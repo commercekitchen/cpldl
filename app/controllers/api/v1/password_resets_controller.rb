@@ -25,7 +25,7 @@ module Api
           sign_in(:user, user)
           render json: { ok: true }
         else
-          render status: :unprocessable_entity, json: { message: user.errors.full_messages.join(', ') }
+          render status: :unprocessable_content, json: { message: user.errors.full_messages.join(', ') }
         end
       end
     end

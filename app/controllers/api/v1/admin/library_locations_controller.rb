@@ -12,7 +12,7 @@ module Api
           if location.save
             render json: location_payload(location), status: :created
           else
-            render status: :unprocessable_entity, json: { errors: location.errors.full_messages }
+            render status: :unprocessable_content, json: { errors: location.errors.full_messages }
           end
         end
 
@@ -20,7 +20,7 @@ module Api
           if @location.update(location_params)
             render json: location_payload(@location)
           else
-            render status: :unprocessable_entity, json: { errors: @location.errors.full_messages }
+            render status: :unprocessable_content, json: { errors: @location.errors.full_messages }
           end
         end
 

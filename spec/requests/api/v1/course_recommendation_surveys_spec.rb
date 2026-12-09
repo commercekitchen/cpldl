@@ -20,7 +20,7 @@ RSpec.describe 'Api::V1::CourseRecommendationSurveys', type: :request do
       it 'returns 422 with an invalid_profile error instead of raising' do
         post '/api/v1/course_recommendation_survey', params: choices
 
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(JSON.parse(response.body)['error']).to eq('invalid_profile')
       end
 

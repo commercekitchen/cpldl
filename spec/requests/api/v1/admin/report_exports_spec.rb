@@ -89,14 +89,14 @@ RSpec.describe 'Api::V1::Admin::ReportExports', type: :request do
       it "rejects the malformed date #{bad_date.inspect}" do
         issue_url(admin, valid_params.merge(start_date: bad_date))
 
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
       end
     end
 
     it 'rejects a start date after the end date' do
       issue_url(admin, valid_params.merge(start_date: '2025-04-01'))
 
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
       expect(json['message']).to eq('Start date must be before end date.')
     end
   end

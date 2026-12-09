@@ -40,7 +40,7 @@ class ProfilesController < ApplicationController
         format.json { render :show, status: :ok, location: @profile }
       else
         format.html { render :show }
-        format.json { render json: @profile.errors, status: :unprocessable_entity }
+        format.json { render json: @profile.errors, status: :unprocessable_content }
       end
     end
   end

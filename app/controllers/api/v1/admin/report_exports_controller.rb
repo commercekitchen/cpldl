@@ -24,8 +24,8 @@ module Api
 
           start_date = parse_date(params[:start_date])
           end_date = parse_date(params[:end_date])
-          return render_error(:unprocessable_entity, 'Start and end dates must be valid dates.') unless start_date && end_date
-          return render_error(:unprocessable_entity, 'Start date must be before end date.') if start_date > end_date
+          return render_error(:unprocessable_content, 'Start and end dates must be valid dates.') unless start_date && end_date
+          return render_error(:unprocessable_content, 'Start date must be before end date.') if start_date > end_date
 
           token = ReportExportToken.generate(
             user: current_user, organization: current_organization,

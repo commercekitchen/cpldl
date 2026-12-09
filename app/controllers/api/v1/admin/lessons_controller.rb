@@ -26,7 +26,7 @@ module Api
           if lesson.save
             render json: lesson_payload(lesson), status: :created
           else
-            render status: :unprocessable_entity, json: { errors: lesson.errors.full_messages }
+            render status: :unprocessable_content, json: { errors: lesson.errors.full_messages }
           end
         end
 
@@ -49,7 +49,7 @@ module Api
             LessonPropagationService.new(lesson: lesson).update_children!
             render json: lesson_detail_payload(lesson.reload)
           else
-            render status: :unprocessable_entity, json: { errors: lesson.errors.full_messages }
+            render status: :unprocessable_content, json: { errors: lesson.errors.full_messages }
           end
         end
 

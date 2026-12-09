@@ -35,7 +35,7 @@ module Admin
       if user.save
         render status: :ok, json: user.current_roles.to_s
       else
-        render status: :unprocessable_entity, json: 'roles failed to update'
+        render status: :unprocessable_content, json: 'roles failed to update'
       end
     end
 
