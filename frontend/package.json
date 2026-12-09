@@ -29,7 +29,7 @@
     "i18next": "^27.2.7",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "react-i18next": "^16.5.5",
+    "react-i18next": "^18.0.3",
     "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
@@ -37,7 +37,7 @@
     "@types/node": "^26.6.11",
     "@types/react": "^19.2.5",
     "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react": "^5.1.1",
+    "@vitejs/plugin-react": "^6.3.1",
     "eslint": "^10.7.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-react-hooks": "^7.0.1",
