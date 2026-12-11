@@ -33,27 +33,28 @@ class ReportCatalog
     end
   end
 
+  ADMIN_ONLY = %i[admin].freeze
   ADMIN_AND_TRAINER = %i[admin trainer].freeze
 
   REPORTS = [
     Report.new(key: 'completions_by_library', title: 'Completions Report (by Library)',
-               roles: ADMIN_AND_TRAINER, condition: ->(org) { org.branches? }, completion_group: 'library'),
+               roles: ADMIN_ONLY, condition: ->(org) { org.branches? }, completion_group: 'library'),
     Report.new(key: 'completions_by_zip_code', title: 'Completions Report (by Zip Code)',
-               roles: ADMIN_AND_TRAINER, condition: ->(org) { org.branches? }, completion_group: 'zip_code'),
+               roles: ADMIN_ONLY, condition: ->(org) { org.branches? }, completion_group: 'zip_code'),
     Report.new(key: 'completions_by_partner', title: 'Completions Report (by Partner)',
-               roles: ADMIN_AND_TRAINER, condition: ->(org) { org.accepts_partners? }, completion_group: 'partner'),
+               roles: ADMIN_ONLY, condition: ->(org) { org.accepts_partners? }, completion_group: 'partner'),
     Report.new(key: 'completions_by_survey_responses', title: 'Completions Report (by Survey Answers)',
-               roles: ADMIN_AND_TRAINER, completion_group: 'survey_responses'),
+               roles: ADMIN_ONLY, completion_group: 'survey_responses'),
     Report.new(key: 'incomplete_courses', title: 'Incomplete Courses',
-               roles: ADMIN_AND_TRAINER, exporter: Exporters::UnfinishedCoursesExporter),
+               roles: ADMIN_ONLY, exporter: Exporters::UnfinishedCoursesExporter),
     Report.new(key: 'completed_courses', title: 'Completed Courses',
                roles: ADMIN_AND_TRAINER, exporter: Exporters::CompletedCoursesExporter),
     Report.new(key: 'completed_lessons', title: 'Completed Lessons',
-               roles: ADMIN_AND_TRAINER, exporter: Exporters::CompletedLessonsExporter),
+               roles: ADMIN_ONLY, exporter: Exporters::CompletedLessonsExporter),
     Report.new(key: 'no_courses', title: 'Users that have not started a course',
-               roles: ADMIN_AND_TRAINER, exporter: Exporters::NoCoursesReportExporter),
+               roles: ADMIN_ONLY, exporter: Exporters::NoCoursesReportExporter),
     Report.new(key: 'registrations', title: 'All Registrations',
-               roles: ADMIN_AND_TRAINER, exporter: Exporters::RegistrationExporter)
+               roles: ADMIN_ONLY, exporter: Exporters::RegistrationExporter)
   ].freeze
 
   def self.available_for(user, organization)
