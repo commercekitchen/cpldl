@@ -17,6 +17,7 @@
     "featuredCourses": "Cursos destacados",
     "popularLessons": "Lecciones populares",
     "viewAllCompletedCourses": "Ver todos los cursos completados",
+    "noCompletedCourses": "No hay cursos completados",
     "getconnectedPromo": {
       "heading": "⭐ ¡Comparte tus opiniones, reclama tu recompensa! ⭐",
       "p1": "¿Listo para dar forma al futuro del aprendizaje digital? Responda a nuestra breve encuesta antes y después de completar los cursos y actividades recomendados para compartir sus opiniones. Como muestra de nuestro agradecimiento, les ofrecemos una tarjeta de regalo de $25 por su tiempo.",
@@ -46,7 +47,8 @@
     "lessonsLabel": "Lecciones",
     "completedInDuration": "Completado en {{duration}}",
     "completedOn": "Completado: {{date}}",
-    "downloadCertificate": "Descargar certificado de finalización",
+    "downloadCertificate": "Descargar certificado",
+    "downloadAllCertificates": "Descargar todos los certificados",
     "viewAll": "Ver todo",
     "viewAllAriaLabel": "Ver todos los cursos",
     "completedCoursesPageTitle": "Cursos completados",

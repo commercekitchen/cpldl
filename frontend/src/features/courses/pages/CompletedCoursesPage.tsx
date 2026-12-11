@@ -8,7 +8,7 @@ import { PageLoader } from '../../../components/PageLoader';
 import Container from '@mui/material/Container';
 import Paper from '@mui/material/Paper';
 import Typography from '@mui/material/Typography';
-import { CheckCircle, Download, Schedule } from '@mui/icons-material';
+import { CheckCircle, Download, FolderZip, Schedule } from '@mui/icons-material';
 import { usePageMetadata } from '../../../app/metadata/usePageMetadata';
 import { useAuth } from '../../../auth/useAuth';
 import { useLocale } from '../../../app/locale/LocaleContext';
@@ -18,6 +18,7 @@ import { formatDurationLong } from '../utils/duration';
 import { formatCompletedDate } from '../utils/formatCompletedDate';
 import { downloadCsv } from '../utils/csv';
 import { listLessons } from '../../lessons/api/lessonsApi';
+import { pushGaEvent } from '../../../app/analytics';
 
 export function CompletedCoursesPage() {
   const { t } = useTranslation();
@@ -87,14 +88,28 @@ export function CompletedCoursesPage() {
           {t('courses.completedCoursesPageTitle')}
         </Typography>
         {courses.length > 0 && (
-          <Button
-            variant="outlined"
-            size="small"
-            startIcon={<Download />}
-            onClick={handleDownloadCsv}
-          >
-            {t('courses.downloadCsv')}
-          </Button>
+          <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
+            <Button
+              component="a"
+              href="/course_completions/certificates"
+              variant="outlined"
+              size="small"
+              startIcon={<FolderZip />}
+              onClick={() => {
+                pushGaEvent('certificates_downloaded_all', { course_count: courses.length });
+              }}
+            >
+              {t('courses.downloadAllCertificates')}
+            </Button>
+            <Button
+              variant="outlined"
+              size="small"
+              startIcon={<Download />}
+              onClick={handleDownloadCsv}
+            >
+              {t('courses.downloadCsv')}
+            </Button>
+          </Box>
         )}
       </Box>
 

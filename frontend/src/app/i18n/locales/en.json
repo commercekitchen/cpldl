@@ -17,6 +17,7 @@
     "featuredCourses": "Featured Courses",
     "popularLessons": "Popular Lessons",
     "viewAllCompletedCourses": "View All Completed Courses",
+    "noCompletedCourses": "No courses completed",
     "getconnectedPromo": {
       "heading": "⭐ Share Your Opinions, Claim Your Reward! ⭐",
       "p1": "Ready to shape the future of digital learning? Take our quick survey and let us know your thoughts! As a token of our appreciation, we're offering a $25 gift card to thank you for your time.",
@@ -46,7 +47,8 @@
     "lessonsLabel": "Lessons",
     "completedInDuration": "Completed in {{duration}}",
     "completedOn": "Completed: {{date}}",
-    "downloadCertificate": "Download Completion Certificate",
+    "downloadCertificate": "Download Certificate",
+    "downloadAllCertificates": "Download All Certificates",
     "viewAll": "View All",
     "viewAllAriaLabel": "View all courses",
     "completedCoursesPageTitle": "Completed Courses",

@@ -109,7 +109,7 @@ export default function Home() {
               title={t('home.completedCourses')}
               params={{ scope: 'completed', limit: 10 }}
               viewAllHref="/completed-courses"
-              hideWhenEmpty
+              emptyMessage={t('home.noCompletedCourses')}
               headerAction={
                 <Button
                   variant="outlined"
