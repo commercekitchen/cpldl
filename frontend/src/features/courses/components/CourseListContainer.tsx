@@ -14,6 +14,8 @@ type Props = {
   headerAction?: React.ReactNode;
   viewAllHref?: string;
   hideWhenEmpty?: boolean;
+  // Shown in place of the list when there are no courses.
+  emptyMessage?: string;
 };
 
 export function CourseListContainer({
@@ -22,6 +24,7 @@ export function CourseListContainer({
   headerAction,
   viewAllHref = '/courses',
   hideWhenEmpty = false,
+  emptyMessage,
 }: Props) {
   const navigate = useNavigate();
   const { data: courses = [], isLoading, error } = useCoursesListQuery(params);
@@ -65,7 +68,13 @@ export function CourseListContainer({
       )}
       {error && <Alert severity="error">{error.message}</Alert>}
 
-      {!isLoading && !error && (
+      {!isLoading && !error && emptyMessage && courses.length === 0 && (
+        <Typography variant="body1" sx={{ color: 'text.secondary' }}>
+          {emptyMessage}
+        </Typography>
+      )}
+
+      {!isLoading && !error && !(emptyMessage && courses.length === 0) && (
         <CourseList
           courses={courses}
           onViewLessons={(id) => navigate(`/courses/${id}`)}

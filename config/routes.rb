@@ -97,6 +97,7 @@ Rails.application.routes.draw do
 
   resources :course_progresses, only: [:create, :update], param: :course_id
 
+  get '/course_completions/certificates', to: 'course_completions#certificates', as: :course_completion_certificates
   resources :course_completions, only: [:index], param: :course_id
   # redirect previous course completion url to new url for GA Goal completion conversion
   get '/courses/:course_id/complete', to: 'course_completions#show', as: :course_completion

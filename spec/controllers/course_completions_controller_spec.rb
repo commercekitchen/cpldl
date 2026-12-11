@@ -135,4 +135,51 @@ describe CourseCompletionsController do
       end
     end
   end
+  describe 'GET #certificates' do
+    context 'when logged in' do
+      before(:each) do
+        sign_in user
+      end
+
+      context 'with completed courses' do
+        before(:each) do
+          FactoryBot.create(:course_progress, user: user, course: course1, completed_at: Time.zone.now)
+          FactoryBot.create(:course_progress, user: user, course: course2)
+          FactoryBot.create(:course_progress, user: user, course: course3, completed_at: Time.zone.now)
+        end
+
+        it 'sends a zip with a certificate for each completed course' do
+          get :certificates
+          expect(response).to have_http_status(:success)
+          expect(response.media_type).to eq('application/zip')
+
+          entries = []
+          Zip::InputStream.open(StringIO.new(response.body)) do |zip|
+            while (entry = zip.get_next_entry)
+              entries << entry.name
+            end
+          end
+
+          expect(entries).to contain_exactly(
+            "#{course1.title} completion certificate.pdf",
+            "#{course3.title} completion certificate.pdf"
+          )
+        end
+      end
+
+      context 'with no completed courses' do
+        it 'returns not found' do
+          get :certificates
+          expect(response).to have_http_status(:not_found)
+        end
+      end
+    end
+
+    context 'when logged out' do
+      it 'redirects to the login page' do
+        get :certificates
+        expect(response).to redirect_to(user_session_path)
+      end
+    end
+  end
 end

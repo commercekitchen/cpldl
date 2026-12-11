@@ -5,7 +5,7 @@ import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import type { Course } from '../types';
-import { PlayArrow } from '@mui/icons-material';
+import { Download, PlayArrow } from '@mui/icons-material';
 import { useTranslation } from 'react-i18next';
 import { CourseCategoryPill } from './CourseCategoryPill';
 import { CourseCompletedBadge } from './CourseCompletedBadge';
@@ -148,6 +148,26 @@ export function CourseCard({
             sx={{ mt: 2 }}
           >
             {t('courses.viewLessons')}
+          </Button>
+        ) : null}
+        {course.completed ? (
+          <Button
+            component="a"
+            href={`/courses/${course.id}/complete.pdf`}
+            variant="text"
+            color="primary"
+            size="small"
+            startIcon={<Download />}
+            aria-label={`${t('courses.downloadCertificate')}: ${course.title}`}
+            onClick={() => {
+              pushGaEvent('certificate_downloaded', {
+                course_id: course.id,
+                course_name: course.title,
+              });
+            }}
+            sx={{ mt: onViewLessons ? 1 : 2 }}
+          >
+            {t('courses.downloadCertificate')}
           </Button>
         ) : null}
       </CardContent>
