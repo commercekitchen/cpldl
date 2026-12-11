@@ -28,7 +28,7 @@ RSpec.describe 'Api::V1::Admin::Reports', type: :request do
     get '/api/v1/admin/reports'
 
     expect(response).to have_http_status(:ok)
-    expect(json['reports'].map { |r| r['key'] }).to include('registrations', 'completed_courses')
+    expect(json['reports'].map { |r| r['key'] }).to eq(['completed_courses'])
   end
 
   it 'forbids trainers when the organization has not opted in' do

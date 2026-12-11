@@ -38,7 +38,7 @@ describe Exporters::CompletedCoursesExporter do
     let(:report) { CSV.parse(exporter.stream_csv.to_a.join, headers: true) }
 
     it 'should contain correct headers' do
-      expect(report.headers).to eq(['Email', 'Course', 'Course Completed At', 'Program Name', 'Branch'])
+      expect(report.headers).to eq(['First Name', 'Last Name', 'Email', 'Course', 'Course Completed At', 'Course Length (minutes)', 'Program Name', 'Branch'])
     end
 
     it 'should contain user email' do
@@ -81,6 +81,22 @@ describe Exporters::CompletedCoursesExporter do
       expect(report.to_s).to match(branch.name)
     end
 
+    it 'should contain learner names' do
+      row = report.find { |r| r['Email'] == user.email }
+      expect(row['First Name']).to eq(profile.first_name)
+      expect(row['Last Name']).to eq(profile.last_name)
+    end
+
+    it 'should contain course length as the sum of lesson durations in minutes' do
+      course = user_course_progress.course
+      course.lessons.destroy_all
+      FactoryBot.create(:lesson, course: course, duration: 600)
+      FactoryBot.create(:lesson, course: course, duration: 330, lesson_order: 2)
+
+      row = report.find { |r| r['Email'] == user.email }
+      expect(row['Course Length (minutes)']).to eq('16')
+    end
+
     context 'with school program' do
       let(:school_program) { FactoryBot.create(:program, parent_type: :students_and_parents, organization: organization) }
       let(:school) { FactoryBot.create(:school, organization: organization) }
@@ -91,7 +107,7 @@ describe Exporters::CompletedCoursesExporter do
       end
 
       it 'should include school headers' do
-        expect(report.headers).to eq(['Email', 'Course', 'Course Completed At', 'Program Name', 'Branch', 'School Type', 'School Name'])
+        expect(report.headers).to eq(['First Name', 'Last Name', 'Email', 'Course', 'Course Completed At', 'Course Length (minutes)', 'Program Name', 'Branch', 'School Type', 'School Name'])
       end
 
       it 'should contain school type' do
@@ -113,7 +129,7 @@ describe Exporters::CompletedCoursesExporter do
     let(:report) { CSV.parse(exporter.stream_csv.to_a.join, headers: true) }
 
     it 'should have correct headers' do
-      expect(report.headers).to eq(['Library Card Number', 'Course', 'Course Completed At'])
+      expect(report.headers).to eq(['First Name', 'Last Name', 'Email', 'Library Card Number', 'Course', 'Course Completed At', 'Course Length (minutes)'])
     end
 
     it 'should include user library card number' do
@@ -130,11 +146,31 @@ describe Exporters::CompletedCoursesExporter do
     let(:report) { CSV.parse(exporter.stream_csv.to_a.join, headers: true) }
 
     it 'should have correct headers' do
-      expect(report.headers).to eq(['Phone Number', 'Course', 'Course Completed At'])
+      expect(report.headers).to eq(['First Name', 'Last Name', 'Phone Number', 'Email', 'Course', 'Course Completed At', 'Course Length (minutes)'])
     end
 
     it 'should include user phone number' do
       expect(report.to_s).to match('1231231234')
+    end
+  end
+
+  describe 'deidentified organization report' do
+    let(:organization) { FactoryBot.create(:organization, deidentify_reports: true) }
+    let(:profile) { FactoryBot.build(:profile, :with_last_name) }
+    let(:user) { FactoryBot.create(:user, organization: organization, profile: profile) }
+    let!(:completion) { FactoryBot.create(:course_progress, user: user, completed_at: Time.zone.now) }
+
+    let(:exporter) { described_class.new(organization) }
+    let(:report) { CSV.parse(exporter.stream_csv.to_a.join, headers: true) }
+
+    it 'should only identify learners by uuid' do
+      expect(report.headers).to eq(['Uuid', 'Course', 'Course Completed At', 'Course Length (minutes)'])
+      expect(report.to_s).to match(user.uuid)
+    end
+
+    it 'should not contain personal details' do
+      expect(report.to_s).not_to match(user.email)
+      expect(report.to_s).not_to match(profile.last_name)
     end
   end
 

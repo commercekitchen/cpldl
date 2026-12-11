@@ -8,7 +8,7 @@ RSpec.describe 'Api::V1::Admin::ReportExports', type: :request do
   let(:organization) { create(:organization, trainer_reports_enabled: true) }
   let(:admin) { create(:user, :admin, organization: organization) }
   let(:trainer) { create(:user, :trainer, organization: organization) }
-  let(:valid_params) { { report: 'registrations', start_date: '2025-01-01', end_date: '2025-03-01' } }
+  let(:valid_params) { { report: 'completed_courses', start_date: '2025-01-01', end_date: '2025-03-01' } }
 
   before { host! "#{organization.subdomain}.test.host" }
 
@@ -76,7 +76,7 @@ RSpec.describe 'Api::V1::Admin::ReportExports', type: :request do
 
     it 'rejects reports not permitted for the user role' do
       restricted = ReportCatalog::REPORTS.map do |report|
-        report.key == 'registrations' ? report.dup.tap { |r| r.roles = %i[admin] } : report
+        report.key == 'completed_courses' ? report.dup.tap { |r| r.roles = %i[admin] } : report
       end
       stub_const('ReportCatalog::REPORTS', restricted)
 
@@ -111,7 +111,7 @@ RSpec.describe 'Api::V1::Admin::ReportExports', type: :request do
       expect(response).to have_http_status(:ok)
       expect(response.headers['Content-Type']).to eq('text/csv; charset=utf-8')
       expect(response.headers['Content-Disposition'])
-        .to eq(%(attachment; filename="#{organization.subdomain}-registrations-2025-01-01-2025-03-01.csv"))
+        .to eq(%(attachment; filename="#{organization.subdomain}-completed_courses-2025-01-01-2025-03-01.csv"))
       expect(response.headers['Cache-Control']).to include('no-store')
       expect(response.body).to include("'#{registered.email}")
     end
