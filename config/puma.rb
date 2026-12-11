@@ -58,9 +58,6 @@ plugin :tmp_restart
 # Preload application for performance
 preload_app!
 
-# Allow streaming responses to avoid buffering
-rackup DefaultRackup
-
 on_worker_boot do
   ActiveRecord::Base.establish_connection if defined?(ActiveRecord)
 end
