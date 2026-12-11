@@ -147,6 +147,12 @@ class User < ApplicationRecord
     organization&.phone_number_users_enabled && !admin? && !trainer?
   end
 
+  # Phone number users who haven't set a password edit their (optional) email
+  # alongside their profile, rather than in a separate login information form.
+  def email_editable_with_profile?
+    phone_number_user? && phone_number.present? && encrypted_password.blank?
+  end
+
   ###
 
   def organization_id_to_be_deleted

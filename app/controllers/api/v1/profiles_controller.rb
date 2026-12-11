@@ -28,15 +28,40 @@ module Api
         profile = Profile.find_or_initialize_by(user: current_user)
         previous_language_id = profile.language_id
 
-        if profile.context_update(profile_params)
+        if save_profile(profile)
           update_locale(profile) if previous_language_id != profile.language_id
           render json: profile_payload(profile), status: :ok
         else
-          render status: :unprocessable_entity, json: { errors: profile.errors.full_messages }
+          errors = profile.errors.full_messages + current_user.errors.full_messages
+          render status: :unprocessable_entity, json: { errors: errors.uniq }
         end
       end
 
       private
+
+      # Saves the profile and, for users who edit their email with their
+      # profile, the email too: both are validated up front so every error is
+      # reported, and saved together so neither is updated without the other.
+      def save_profile(profile)
+        return profile.context_update(profile_params) unless email_with_profile?
+
+        profile.assign_attributes(profile_params)
+        current_user.email = params[:profile][:email]
+        profile_valid = profile.valid?(:profile_update)
+        return false unless current_user.valid? && profile_valid
+
+        email_changed = current_user.will_save_change_to_email?
+        ActiveRecord::Base.transaction do
+          current_user.save!
+          profile.save!(context: :profile_update)
+        end
+        sign_in(:user, current_user, bypass: true) if email_changed
+        true
+      end
+
+      def email_with_profile?
+        current_user.email_editable_with_profile? && params[:profile]&.key?(:email)
+      end
 
       def profile_payload(profile = nil)
         p = profile || Profile.find_or_initialize_by(user: current_user)
@@ -49,6 +74,7 @@ module Api
             languageId: p.language_id,
             optOutOfRecommendations: p.opt_out_of_recommendations == true
           },
+          emailEditableWithProfile: current_user.email_editable_with_profile?,
           languages: Language.all.order(:name).map { |lang| { id: lang.id, name: lang.name } }
         }
       end
