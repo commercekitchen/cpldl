@@ -29,6 +29,7 @@ type ProfilePayload = {
     optOutOfRecommendations: boolean;
   };
   languages: LanguageOption[];
+  emailEditableWithProfile: boolean;
 };
 type AccountPayload = {
   account: { email: string | null };
@@ -54,6 +55,7 @@ export default function Account() {
   const [password, setPassword] = useState('');
   const [passwordConfirmation, setPasswordConfirmation] = useState('');
   const [optOutOfRecommendations, setOptOutOfRecommendations] = useState(false);
+  const [emailWithProfile, setEmailWithProfile] = useState(false);
 
   const showLoginInfo = !user?.phoneNumber || user?.is_org_admin || user?.isTrainer;
   const isPhoneNumberUser = !showLoginInfo;
@@ -86,6 +88,7 @@ export default function Account() {
         setLastName(profileData.profile.lastName ?? '');
         setZipCode(profileData.profile.zipCode ?? '');
         setOptOutOfRecommendations(profileData.profile.optOutOfRecommendations ?? false);
+        setEmailWithProfile(profileData.emailEditableWithProfile);
         setEmail(accountData.account.email ?? '');
       } catch (err: unknown) {
         setLoadError(err instanceof Error ? err.message : 'Failed to load account');
@@ -113,6 +116,7 @@ export default function Account() {
             last_name: lastName,
             zip_code: zipCode,
             opt_out_of_recommendations: optOutOfRecommendations,
+            ...(emailWithProfile ? { email } : {}),
           },
         }),
       });
@@ -168,7 +172,7 @@ export default function Account() {
 
       setPassword('');
       setPasswordConfirmation('');
-      setAccountSuccess(isPhoneNumberUser ? 'Email saved.' : 'Login information saved.');
+      setAccountSuccess('Login information saved.');
       await refresh();
     } catch (err: unknown) {
       setAccountError(err instanceof Error ? err.message : 'Failed to update login information');
@@ -289,6 +293,17 @@ export default function Account() {
                   fullWidth
                 />
 
+                {emailWithProfile ? (
+                  <TextField
+                    label="Email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    type="email"
+                    fullWidth
+                    helperText="Optional. You'll still sign in with your phone number."
+                  />
+                ) : null}
+
                 <FormControlLabel
                   control={
                     <Checkbox
@@ -313,7 +328,7 @@ export default function Account() {
         sx={{ p: 3, border: '1px solid', borderColor: 'divider', borderRadius: 2, mt: 4 }}
       >
         <Stack spacing={2}>
-          {!loading && showLoginInfo ? (
+          {!loading && (showLoginInfo || (isPhoneNumberUser && !emailWithProfile)) ? (
             <Box component="form" onSubmit={onSubmitAccount}>
               <Stack spacing={2}>
                 <Typography variant="h6">Login Information</Typography>
@@ -342,31 +357,6 @@ export default function Account() {
 
                 <Button type="submit" variant="contained" disabled={accountSaving}>
                   {accountSaving ? 'Saving…' : 'Save Login Information'}
-                </Button>
-              </Stack>
-            </Box>
-          ) : null}
-
-          {!loading && isPhoneNumberUser ? (
-            <Box component="form" onSubmit={onSubmitAccount}>
-              <Stack spacing={2}>
-                <Typography variant="h6">Email</Typography>
-                <TextField
-                  label="Email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  type="email"
-                  fullWidth
-                  helperText="Optional. You'll still sign in with your phone number."
-                />
-
-                <Button
-                  type="submit"
-                  variant="contained"
-                  disabled={accountSaving}
-                  sx={{ alignSelf: 'flex-start' }}
-                >
-                  {accountSaving ? 'Saving…' : 'Save Email'}
                 </Button>
               </Stack>
             </Box>
