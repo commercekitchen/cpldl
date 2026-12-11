@@ -171,6 +171,73 @@ describe User do
       expect(user).to be_valid
     end
 
+    describe 'email' do
+      subject(:user) { create(:phone_number_user, organization: org) }
+
+      it 'is optional' do
+        expect(user.email).to be_nil
+        expect(user).to be_valid
+      end
+
+      it 'can be added' do
+        expect(user.update(email: 'Learner@Example.com')).to be true
+        expect(user.reload.email).to eq('learner@example.com')
+      end
+
+      it 'must be a valid format' do
+        expect(user.update(email: 'not-an-email')).to be false
+        expect(user.errors[:email]).to be_present
+      end
+
+      it 'must be unique' do
+        create(:user, email: 'taken@example.com')
+        expect(user.update(email: 'taken@example.com')).to be false
+        expect(user.errors[:email]).to include('has already been taken')
+      end
+
+      it 'does not conflict with other phone number users without an email' do
+        create(:phone_number_user, organization: org)
+        expect(user.update(email: '')).to be true
+        expect(user.reload.email).to be_nil
+      end
+    end
+
+    describe 'password' do
+      subject(:user) { create(:phone_number_user, organization: org, email: 'learner@example.com') }
+
+      it 'is not required' do
+        expect(user.encrypted_password).to be_blank
+        expect(user).to be_valid
+      end
+
+      it 'can be set and used to sign in' do
+        expect(user.update(password: 'Secure-password-1', password_confirmation: 'Secure-password-1')).to be true
+        expect(user.reload.valid_password?('Secure-password-1')).to be true
+      end
+
+      it 'requires a matching confirmation when set' do
+        expect(user.update(password: 'Secure-password-1', password_confirmation: 'mismatch')).to be false
+        expect(user.errors[:password_confirmation]).to be_present
+      end
+
+      it 'enforces minimum length when set' do
+        expect(user.update(password: 'short', password_confirmation: 'short')).to be false
+        expect(user.errors[:password]).to be_present
+      end
+
+      it 'can be set via reset password token' do
+        token = user.send(:set_reset_password_token)
+        reset = User.reset_password_by_token(reset_password_token: token,
+                                             password: 'Secure-password-1', password_confirmation: 'mismatch')
+        expect(reset.errors[:password_confirmation]).to be_present
+
+        reset = User.reset_password_by_token(reset_password_token: token,
+                                             password: 'Secure-password-1', password_confirmation: 'Secure-password-1')
+        expect(reset.errors).to be_empty
+        expect(user.reload.valid_password?('Secure-password-1')).to be true
+      end
+    end
+
     describe 'invalid phone number' do
       subject { User.new(phone_number: '1231234', organization: org) }
 
