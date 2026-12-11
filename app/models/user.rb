@@ -96,7 +96,10 @@ class User < ApplicationRecord
 
   def password_required?
     if phone_number_user?
-      false
+      # Phone number users don't need a password, but may set one (e.g. via
+      # password reset once they've added an email). When they do, apply the
+      # normal presence/confirmation validations.
+      !password.nil? || !password_confirmation.nil?
     else
       super
     end

@@ -55,6 +55,9 @@ export default function Account() {
   const [passwordConfirmation, setPasswordConfirmation] = useState('');
   const [optOutOfRecommendations, setOptOutOfRecommendations] = useState(false);
 
+  const showLoginInfo = !user?.phoneNumber || user?.is_org_admin || user?.isTrainer;
+  const isPhoneNumberUser = !showLoginInfo;
+
   const onLogout = async () => {
     await logout();
     navigate('/', { replace: true });
@@ -165,7 +168,7 @@ export default function Account() {
 
       setPassword('');
       setPasswordConfirmation('');
-      setAccountSuccess('Login information saved.');
+      setAccountSuccess(isPhoneNumberUser ? 'Email saved.' : 'Login information saved.');
       await refresh();
     } catch (err: unknown) {
       setAccountError(err instanceof Error ? err.message : 'Failed to update login information');
@@ -175,8 +178,6 @@ export default function Account() {
   };
 
   if (status === 'unauthenticated') return <Navigate to="/login" replace />;
-
-  const showLoginInfo = !user?.phoneNumber || user?.is_org_admin || user?.isTrainer;
 
   return (
     <Container maxWidth="sm" sx={{ py: 4 }}>
@@ -198,7 +199,13 @@ export default function Account() {
           {user ? (
             <Box>
               <Typography variant="body1">
-                Signed in as <strong>{user.email ?? user.phoneNumber ?? 'Unknown User'}</strong>
+                Signed in as{' '}
+                <strong>
+                  {(isPhoneNumberUser ? user.phoneNumber : user.email) ??
+                    user.email ??
+                    user.phoneNumber ??
+                    'Unknown User'}
+                </strong>
               </Typography>
               {user.is_org_admin ? (
                 <Alert severity="info" sx={{ mt: 2 }}>
@@ -335,6 +342,31 @@ export default function Account() {
 
                 <Button type="submit" variant="contained" disabled={accountSaving}>
                   {accountSaving ? 'Saving…' : 'Save Login Information'}
+                </Button>
+              </Stack>
+            </Box>
+          ) : null}
+
+          {!loading && isPhoneNumberUser ? (
+            <Box component="form" onSubmit={onSubmitAccount}>
+              <Stack spacing={2}>
+                <Typography variant="h6">Email</Typography>
+                <TextField
+                  label="Email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  type="email"
+                  fullWidth
+                  helperText="Optional. You'll still sign in with your phone number."
+                />
+
+                <Button
+                  type="submit"
+                  variant="contained"
+                  disabled={accountSaving}
+                  sx={{ alignSelf: 'flex-start' }}
+                >
+                  {accountSaving ? 'Saving…' : 'Save Email'}
                 </Button>
               </Stack>
             </Box>
