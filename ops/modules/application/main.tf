@@ -7,6 +7,13 @@ resource "aws_ecs_service" "ecs_service" {
   deployment_minimum_healthy_percent = 100
   deployment_maximum_percent         = 200
 
+  # Fail and roll back deployments whose tasks never become healthy, instead of
+  # retrying forever (which also blocks CodePipeline's Deploy stage).
+  deployment_circuit_breaker {
+    enable   = true
+    rollback = true
+  }
+
   force_new_deployment = true
   capacity_provider_strategy {
     capacity_provider = aws_ecs_capacity_provider.app_capacity_provider.name
