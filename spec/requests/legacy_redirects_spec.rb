@@ -25,6 +25,12 @@ RSpec.describe 'Legacy learner URL redirects', type: :request do
       end
     end
 
+    it 'does not redirect the certificate PDF download' do
+      expect(Rails.application.routes.recognize_path(
+        "http://#{organization.subdomain}.test.host/courses/intro-to-email/complete.pdf"
+      )).to include(controller: 'course_completions', action: 'show', format: 'pdf')
+    end
+
     it 'keeps the query string' do
       get '/courses/intro-to-email/lessons/compose-and-send?preview=true'
 

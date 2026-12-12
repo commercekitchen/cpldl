@@ -56,7 +56,9 @@ Rails.application.routes.draw do
     get '/courses/:course_id/lessons/:lesson_id', to: redirect(path: '/lessons/%{lesson_id}')
     get '/courses/:course_id/lessons', to: redirect(path: '/courses/%{course_id}')
     get '/courses/:course_id/skills', to: redirect(path: '/courses/%{course_id}')
-    get '/courses/:course_id/complete', to: redirect(path: '/courses/%{course_id}/completed')
+    # format: false so /complete.pdf (the certificate download) still reaches
+    # course_completions#show instead of being redirected to the SPA page.
+    get '/courses/:course_id/complete', to: redirect(path: '/courses/%{course_id}/completed'), format: false
   end
 
   root 'courses#index'
