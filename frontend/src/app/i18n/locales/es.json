@@ -49,6 +49,8 @@
     "completedOn": "Completado: {{date}}",
     "downloadCertificate": "Descargar certificado",
     "downloadAllCertificates": "Descargar todos los certificados",
+    "preparingCertificates": "Preparando certificados…",
+    "downloadAllCertificatesError": "Lo sentimos, no pudimos preparar tus certificados. Inténtalo de nuevo.",
     "viewAll": "Ver todo",
     "viewAllAriaLabel": "Ver todos los cursos",
     "completedCoursesPageTitle": "Cursos completados",

@@ -44,6 +44,8 @@ class CourseCompletionsController < ApplicationController
   # set the SPA's Completed Courses page lists (Api::V1::CoursesController
   # scope=completed).
   def certificates
+    authorize current_user, :certificates?, policy_class: CourseCompletionPolicy
+
     completed_ids = current_user.course_progresses.completed.pluck(:course_id)
     courses = policy_scope(Course).where(id: completed_ids, language: current_language, pub_status: %w[P C])
                                   .order(:title)

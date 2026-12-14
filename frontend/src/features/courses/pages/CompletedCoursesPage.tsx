@@ -1,9 +1,10 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
+import CircularProgress from '@mui/material/CircularProgress';
 import { PageLoader } from '../../../components/PageLoader';
 import Container from '@mui/material/Container';
 import Paper from '@mui/material/Paper';
@@ -17,6 +18,7 @@ import { CourseList } from '../components/CourseList';
 import { formatDurationLong } from '../utils/duration';
 import { formatCompletedDate } from '../utils/formatCompletedDate';
 import { downloadCsv } from '../utils/csv';
+import { fetchAndDownload } from '../utils/download';
 import { listLessons } from '../../lessons/api/lessonsApi';
 import { pushGaEvent } from '../../../app/analytics';
 
@@ -28,6 +30,21 @@ export function CompletedCoursesPage() {
   usePageMetadata({ title: t('courses.completedCoursesPageTitle') });
 
   const { data: courses = [], isLoading, error } = useCoursesListQuery({ scope: 'completed' });
+  const [downloadingAll, setDownloadingAll] = useState(false);
+  const [downloadAllError, setDownloadAllError] = useState(false);
+
+  const handleDownloadAllCertificates = async () => {
+    pushGaEvent('certificates_downloaded_all', { course_count: courses.length });
+    setDownloadingAll(true);
+    setDownloadAllError(false);
+    try {
+      await fetchAndDownload('/course_completions/certificates', 'completion certificates.zip');
+    } catch {
+      setDownloadAllError(true);
+    } finally {
+      setDownloadingAll(false);
+    }
+  };
 
   const totalDurationSeconds = useMemo(
     () => courses.reduce((sum, course) => sum + (Number(course.totalDuration) || 0), 0),
@@ -90,16 +107,19 @@ export function CompletedCoursesPage() {
         {courses.length > 0 && (
           <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
             <Button
-              component="a"
-              href="/course_completions/certificates"
               variant="outlined"
               size="small"
-              startIcon={<FolderZip />}
+              startIcon={
+                downloadingAll ? <CircularProgress size={16} color="inherit" /> : <FolderZip />
+              }
+              disabled={downloadingAll}
               onClick={() => {
-                pushGaEvent('certificates_downloaded_all', { course_count: courses.length });
+                void handleDownloadAllCertificates();
               }}
             >
-              {t('courses.downloadAllCertificates')}
+              {downloadingAll
+                ? t('courses.preparingCertificates')
+                : t('courses.downloadAllCertificates')}
             </Button>
             <Button
               variant="outlined"
@@ -112,6 +132,12 @@ export function CompletedCoursesPage() {
           </Box>
         )}
       </Box>
+
+      {downloadAllError && (
+        <Alert severity="error" onClose={() => setDownloadAllError(false)} sx={{ mb: 3 }}>
+          {t('courses.downloadAllCertificatesError')}
+        </Alert>
+      )}
 
       <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap', mb: 4 }}>
         <Paper

@@ -49,6 +49,8 @@
     "completedOn": "Completed: {{date}}",
     "downloadCertificate": "Download Certificate",
     "downloadAllCertificates": "Download All Certificates",
+    "preparingCertificates": "Preparing Certificates…",
+    "downloadAllCertificatesError": "Sorry, we couldn't prepare your certificates. Please try again.",
     "viewAll": "View All",
     "viewAllAriaLabel": "View all courses",
     "completedCoursesPageTitle": "Completed Courses",
