@@ -447,6 +447,20 @@
     "mainNav": "Main navigation",
     "mobileNav": "Mobile navigation"
   },
+  "errors": {
+    "code": "Error {{code}}",
+    "goHome": "Go to Home",
+    "browseCourses": "Browse Courses",
+    "tryAgain": "Try Again",
+    "notFound": {
+      "title": "Page Not Found",
+      "message": "We couldn't find the page you were looking for. It may have been moved or removed."
+    },
+    "serverError": {
+      "title": "Something Went Wrong",
+      "message": "Sorry, something went wrong on our end. Please try again in a moment."
+    }
+  },
   "footer": {
     "license": "This work is licensed under an MIT License",
     "learnMore": "Learn More",

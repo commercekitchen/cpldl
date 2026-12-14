@@ -4,8 +4,11 @@
     <%= render "shared/layout/analytics" %>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <% if !Rails.env.production? || request.path.start_with?("/admin") %>
+    <% if !Rails.env.production? || request.path.start_with?("/admin") || @server_error_status %>
       <meta name="robots" content="noindex, nofollow">
+    <% end %>
+    <% if @server_error_status %>
+      <meta name="server-error-status" content="<%= @server_error_status %>">
     <% end %>
     <title><%= current_organization.subdomain == "www" ? "DigitalLearn" : "#{current_organization.name} - DigitalLearn" %></title>
     <meta name="description" content="<%= t("spa.meta_description") %>">
