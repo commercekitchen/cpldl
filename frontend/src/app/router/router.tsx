@@ -19,6 +19,9 @@ import AcceptInvitation from '../../pages/AcceptInvitation';
 import TermsOfUse from '../../pages/TermsOfUse';
 import PrivacyPolicy from '../../pages/PrivacyPolicy';
 import CmsPage from '../../pages/CmsPage';
+import { ErrorPage } from '../errors/ErrorPage';
+import { RouteErrorBoundary } from '../errors/RouteErrorBoundary';
+import { ServerErrorGate } from '../errors/ServerErrorGate';
 
 // Admin pages (rich text editor, drag-and-drop) and the static redesign page
 // are code-split so learners don't download them on first load.
@@ -36,6 +39,9 @@ export function createAppRouter() {
         path: '/',
         loader: rootLoader,
         element: <OrgConfigLayout />,
+        // Last resort (e.g. the org config failed to load): no org theme or
+        // header, but still better than React Router's default screen.
+        errorElement: <RouteErrorBoundary />,
         children: [
           {
             path: 'admin',
@@ -43,54 +49,76 @@ export function createAppRouter() {
               Component: (await import('../../layouts/AdminLayout')).AdminLayout,
             }),
             children: [
-              { index: true, element: <Navigate to="/admin/courses" replace /> },
-              { path: 'reports', lazy: lazyPage(() => import('../../pages/admin/Reports')) },
-              { path: 'courses', lazy: lazyPage(() => import('../../pages/admin/Courses')) },
-              { path: 'courses/new', lazy: lazyPage(() => import('../../pages/admin/NewCourse')) },
               {
-                path: 'courses/:courseId/edit',
-                lazy: lazyPage(() => import('../../pages/admin/EditCourse')),
-              },
-              {
-                path: 'courses/:courseId/lessons/:lessonId/edit',
-                lazy: lazyPage(() => import('../../pages/admin/EditLesson')),
-              },
-              { path: 'pla-catalog', lazy: lazyPage(() => import('../../pages/admin/PlaCatalog')) },
-              { path: 'users', lazy: lazyPage(() => import('../../pages/admin/Users')) },
-              { path: 'settings', lazy: lazyPage(() => import('../../pages/admin/Settings')) },
-              { path: 'categories', lazy: lazyPage(() => import('../../pages/admin/Categories')) },
-              { path: 'cms_pages', lazy: lazyPage(() => import('../../pages/admin/CmsPages')) },
-              {
-                path: 'cms_pages/new',
-                lazy: lazyPage(() => import('../../pages/admin/NewCmsPage')),
-              },
-              {
-                path: 'cms_pages/:pageId/edit',
-                lazy: lazyPage(() => import('../../pages/admin/EditCmsPage')),
+                errorElement: <RouteErrorBoundary />,
+                children: [
+                  { index: true, element: <Navigate to="/admin/courses" replace /> },
+                  { path: 'reports', lazy: lazyPage(() => import('../../pages/admin/Reports')) },
+                  { path: 'courses', lazy: lazyPage(() => import('../../pages/admin/Courses')) },
+                  {
+                    path: 'courses/new',
+                    lazy: lazyPage(() => import('../../pages/admin/NewCourse')),
+                  },
+                  {
+                    path: 'courses/:courseId/edit',
+                    lazy: lazyPage(() => import('../../pages/admin/EditCourse')),
+                  },
+                  {
+                    path: 'courses/:courseId/lessons/:lessonId/edit',
+                    lazy: lazyPage(() => import('../../pages/admin/EditLesson')),
+                  },
+                  {
+                    path: 'pla-catalog',
+                    lazy: lazyPage(() => import('../../pages/admin/PlaCatalog')),
+                  },
+                  { path: 'users', lazy: lazyPage(() => import('../../pages/admin/Users')) },
+                  { path: 'settings', lazy: lazyPage(() => import('../../pages/admin/Settings')) },
+                  {
+                    path: 'categories',
+                    lazy: lazyPage(() => import('../../pages/admin/Categories')),
+                  },
+                  { path: 'cms_pages', lazy: lazyPage(() => import('../../pages/admin/CmsPages')) },
+                  {
+                    path: 'cms_pages/new',
+                    lazy: lazyPage(() => import('../../pages/admin/NewCmsPage')),
+                  },
+                  {
+                    path: 'cms_pages/:pageId/edit',
+                    lazy: lazyPage(() => import('../../pages/admin/EditCmsPage')),
+                  },
+                ],
               },
             ],
           },
           {
             element: <UserLayout />,
             children: [
-              { index: true, element: <Home /> },
-              { path: 'search', element: <Search /> },
-              { path: 'login', element: <Login /> },
-              { path: 'signup', element: <Signup /> },
-              { path: 'forgot-password', element: <ForgotPassword /> },
-              { path: 'reset-password', element: <ResetPassword /> },
-              { path: 'accept-invitation', element: <AcceptInvitation /> },
-              { path: 'account', element: <Account /> },
-              { path: 'survey', element: <CourseRecommendationSurvey /> },
-              { path: 'terms-of-use', element: <TermsOfUse /> },
-              { path: 'privacy-policy', element: <PrivacyPolicy /> },
-              { path: 'redesign', lazy: lazyPage(() => import('../../pages/Redesign')) },
-              { path: 'courses/:courseId/completed', element: <CourseCompletedPage /> },
-              { path: 'cms_pages/:slug', element: <CmsPage /> },
-              lessonRoute,
-              completedCoursesRoute,
-              coursesRoute,
-              courseRoute,
+              {
+                // Pathless so errors render inside UserLayout's header and footer.
+                element: <ServerErrorGate />,
+                errorElement: <RouteErrorBoundary />,
+                children: [
+                  { index: true, element: <Home /> },
+                  { path: 'search', element: <Search /> },
+                  { path: 'login', element: <Login /> },
+                  { path: 'signup', element: <Signup /> },
+                  { path: 'forgot-password', element: <ForgotPassword /> },
+                  { path: 'reset-password', element: <ResetPassword /> },
+                  { path: 'accept-invitation', element: <AcceptInvitation /> },
+                  { path: 'account', element: <Account /> },
+                  { path: 'survey', element: <CourseRecommendationSurvey /> },
+                  { path: 'terms-of-use', element: <TermsOfUse /> },
+                  { path: 'privacy-policy', element: <PrivacyPolicy /> },
+                  { path: 'redesign', lazy: lazyPage(() => import('../../pages/Redesign')) },
+                  { path: 'courses/:courseId/completed', element: <CourseCompletedPage /> },
+                  { path: 'cms_pages/:slug', element: <CmsPage /> },
+                  lessonRoute,
+                  completedCoursesRoute,
+                  coursesRoute,
+                  courseRoute,
+                  { path: '*', element: <ErrorPage kind="notFound" /> },
+                ],
+              },
             ],
           },
         ],

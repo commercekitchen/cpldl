@@ -202,6 +202,20 @@
     "mainNav": "Navegación principal",
     "mobileNav": "Navegación móvil"
   },
+  "errors": {
+    "code": "Error {{code}}",
+    "goHome": "Ir al inicio",
+    "browseCourses": "Explorar cursos",
+    "tryAgain": "Intentar de nuevo",
+    "notFound": {
+      "title": "Página no encontrada",
+      "message": "No pudimos encontrar la página que buscabas. Es posible que se haya movido o eliminado."
+    },
+    "serverError": {
+      "title": "Algo salió mal",
+      "message": "Lo sentimos, algo salió mal de nuestra parte. Inténtalo de nuevo en un momento."
+    }
+  },
   "footer": {
     "license": "Este trabajo está bajo una licencia MIT",
     "learnMore": "Más información",
